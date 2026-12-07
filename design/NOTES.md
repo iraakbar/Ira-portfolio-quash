@@ -73,3 +73,18 @@ the previous redesign is on `claude/nice-euler-3xzg1p`.
 ## Assets (`design/assets/`)
 Photos extracted from the PDF at source resolution: avatar-memoji, sketchbook,
 mini-series, ai-summit, karaoke, pizza-party; plus the two 3× renders above.
+
+## Status (end of day)
+- Built on `claude/nice-euler-3xzg1p` (preview only; main still shows the holding page).
+- Desktop matched to the PDF at 1280px: text within ~1px; tabs, notebook layering,
+  Playfair -4%, shadows tuned to the PDF render.
+
+## Next session
+- Ira found the PDF export shifted colours (her red is warmer, around #E8352A; coral
+  and yellow are softer) and is out of date (red tab's right edge slants in Figma).
+  Waiting on: a fresh 2x PNG export of the frame, plus Figma hex values (red, coral,
+  yellow, arrow) and drop-shadow values (Say Hello, work card, tabs, testimonial
+  cards, notebook pages/cover, photo sheets). Re-tune from those.
+- Ira will design the mobile version in Figma; the current phone layout is a stopgap.
+- Still open: notebook page images and more "hats", what the coral tab does,
+  All Work / Explorations pages.
