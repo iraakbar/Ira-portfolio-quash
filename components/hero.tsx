@@ -6,7 +6,7 @@ export default function Hero() {
     <section className="relative mx-auto max-w-[1280px] px-4 pb-16 pt-16 lg:h-[460px] lg:p-0">
       <h1 className="lg:absolute lg:left-[98px] lg:top-[228px]">
         <span className="block text-[20px] leading-[20px] tracking-[-0.04em] text-zinc-900">{hero.lead}</span>
-        <span className="mt-[11px] block font-serif text-[52px] italic leading-[64px] text-zinc-900 lg:text-[64px]">
+        <span className="mt-[11px] block font-serif text-[52px] italic leading-[64px] tracking-[-0.04em] text-zinc-900 lg:text-[64px]">
           {hero.word}
         </span>
       </h1>

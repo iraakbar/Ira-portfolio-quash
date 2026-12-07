@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { hats } from "@/content/home";
 
-// The notebook is drawn at its Figma size (970 × 597, from x 160 in the 1280px frame)
+// The notebook is drawn at its Figma size (970 × 610, from x 160 in the 1280px frame)
 // and scaled down to fit narrower screens.
 const BOX_W = 970;
-const BOX_H = 597;
+const BOX_H = 610;
 const RINGS = 8;
 
 function RedWords({ line }: { line: string }) {
@@ -39,7 +39,7 @@ function Sheet({
 }) {
   return (
     <div
-      className={`absolute h-[378px] w-[307px] overflow-hidden bg-paper shadow-[0_1px_3px_rgba(0,0,0,0.1)] ${className}`}
+      className={`absolute h-[378px] w-[307px] overflow-hidden shadow-[0_2px_3px_rgba(0,0,0,0.16)] ${className}`}
       style={style}
     >
       {image && <Image src={image} alt={title} fill sizes="307px" className="object-cover" />}
@@ -112,7 +112,11 @@ export default function Hats() {
         style={{ height: BOX_H * scale }}
       >
         <div className="relative origin-top-left" style={{ width: BOX_W, height: BOX_H, transform: `scale(${scale})` }}>
-          {/* Sticky-note tabs sit under the pages. */}
+          {/* Cover: red board with a white inside; only a 6px red rim shows past the pages. */}
+          <div className="absolute left-[47px] top-[8px] h-[590px] w-[864px] rounded-[12px] bg-red shadow-[0_2px_8px_rgba(0,0,0,0.12)]" />
+          <div className="absolute left-[53px] top-[8px] h-[589.5px] w-[853px] rounded-b-[11px] bg-paper" />
+
+          {/* Sticky-note tabs are tucked between the cover and the pages. */}
           <button
             type="button"
             onClick={() => flip(-1)}
@@ -131,34 +135,32 @@ export default function Hats() {
             <Arrow dir="right" />
           </button>
 
-          {/* Red cover: only a thin rim shows at the sides, with a faint edge along the bottom. */}
-          <div className="absolute left-[47px] top-[7px] h-[590px] w-[864px] rounded-[12px] bg-red" />
-          <div className="absolute left-[54px] top-[7px] h-[590px] w-[850px] rounded-b-[10px] bg-zinc-50" />
-          <div className="absolute bottom-0 left-[60px] h-[3px] w-[838px] rounded-full bg-[#ffd4d4]" />
-
           {/* Pages. */}
-          {[65, 481].map((x) => (
+          {[
+            [65, 412],
+            [481, 413],
+          ].map(([x, w]) => (
             <div
               key={x}
-              className="notebook-page absolute top-0 h-[591px] w-[413px] rounded-[12px] shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
-              style={{ left: x }}
+              className="notebook-page absolute top-0 h-[590.5px] rounded-[12px] shadow-[-2px_3px_9px_rgba(0,0,0,0.16)]"
+              style={{ left: x, width: w }}
             />
           ))}
-          <div aria-hidden="true" className="absolute left-[477px] top-0 h-[591px] w-[4px] bg-gradient-to-r from-zinc-400 via-[#c4c4c8] to-zinc-400" />
+          <div aria-hidden="true" className="absolute left-[478px] top-0 h-[590.5px] w-[3px] bg-[#bbbbbb]" />
           {Array.from({ length: RINGS }, (_, i) => (
             <span
               key={i}
               aria-hidden="true"
-              className="absolute left-[463px] h-[6px] w-[33px] rounded-full bg-spiral shadow-[0_1px_1px_rgba(0,0,0,0.2)]"
+              className="absolute left-[463px] h-[6px] w-[33px] rounded-full bg-spiral"
               style={{ top: 75 + i * 62 }}
             />
           ))}
 
           {/* Spread content. */}
           <div className={`transition-opacity duration-200 ${turning ? "opacity-0" : "opacity-100"}`}>
-            <Sheet image={null} title="" className="bg-zinc-100" style={{ left: 114, top: 80.75, transform: "rotate(-2.5deg)" }} />
-            <Sheet image={left.image} title={left.title} className="" style={{ left: 124, top: 65 }} />
-            <Sheet image={right.image} title={right.title} className="" style={{ left: 534, top: 75, transform: "rotate(1.4deg)" }} />
+            <Sheet image={null} title="" className="bg-[#f7f7f7] !shadow-[0_2px_3px_rgba(0,0,0,0.22)]" style={{ left: 114, top: 80.75, transform: "rotate(-2.5deg)" }} />
+            <Sheet image={left.image} title={left.title} className="bg-paper" style={{ left: 124, top: 65 }} />
+            <Sheet image={right.image} title={right.title} className="bg-paper" style={{ left: 534, top: 75, transform: "rotate(1.4deg)" }} />
             <p className="absolute left-[85px] top-[485.5px] w-[350px] text-center text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600">
               {left.title}
             </p>

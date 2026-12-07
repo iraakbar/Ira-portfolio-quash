@@ -44,7 +44,7 @@ export default function Nav() {
       >
         <Link
           href="/"
-          className="font-serif text-[30px] italic leading-[30px] tracking-[-0.03em] text-zinc-900 lg:absolute lg:left-[56px] lg:top-[40px]"
+          className="font-serif text-[30px] italic leading-[30px] tracking-[-0.04em] text-zinc-900 lg:absolute lg:left-[56px] lg:top-[40px]"
         >
           Ira.
         </Link>
@@ -71,7 +71,7 @@ export default function Nav() {
           <li>
             <a
               href={links.email}
-              className="flex h-[38px] items-center rounded-full bg-paper px-[18px] shadow-[0_8px_16px_-4px_rgba(255,96,64,0.45)] transition-colors hover:text-zinc-900"
+              className="flex h-[38px] items-center rounded-full bg-paper px-[18px] shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900"
             >
               Say Hello!
             </a>

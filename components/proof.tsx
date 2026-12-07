@@ -15,7 +15,7 @@ function Card({ item, slot }: { item: CardQuote; slot: (typeof slots)[number] })
   return (
     <figure
       aria-hidden={!front || undefined}
-      className="absolute h-[291px] w-[276px] bg-zinc-50 shadow-[0_2px_4px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-500 ease-out"
+      className="absolute h-[291px] w-[276px] bg-zinc-50 shadow-[0_0_10px_rgba(0,0,0,0.1)] transition-all duration-500 ease-out"
       style={{
         right: 1280 - slot.left - 276,
         top: slot.top,

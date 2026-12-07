@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer id="contact" className="bg-zinc-900 text-zinc-50">
       <div className="mx-auto max-w-[1280px] px-4 pb-12 pt-20 lg:min-h-[406px] lg:px-[98px] lg:pt-[88px]">
-        <h2 className="font-serif text-[40px] italic leading-[44px] tracking-[-0.035em]">{contact.heading}</h2>
+        <h2 className="font-serif text-[40px] italic leading-[44px] tracking-[-0.04em]">{contact.heading}</h2>
         <p className="mt-3 text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-400">{contact.subline}</p>
         <a
           href={`mailto:${contact.email}`}

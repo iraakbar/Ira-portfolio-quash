@@ -67,11 +67,31 @@ function CardBody({ project, priority }: { project: SelectedProject; priority?: 
   );
 }
 
-// Folder tabs (right-aligned above the card). The active one is the red one with the long slant.
+// Folder tabs, right-aligned above the card (Figma: x 895–1204, y 1200–1232). Each divider is tucked
+// behind the one to its left and behind the card; the active project's tab is red.
+// Geometry: [left edge at the bottom, right edge] in px from x 895; the first tab has the long slant.
+const TAB_SHAPES = [
+  { left: 0, right: 97, slant: 33.5 },
+  { left: 84.8, right: 167.4, slant: 20 },
+  { left: 155.2, right: 238, slant: 20 },
+  { left: 225.8, right: 308.6, slant: 20 },
+];
+
+function tabPath(slant: number, width: number) {
+  // Slanted left side with a softened top-left corner, 6px radius top-right; runs 8px under the card.
+  return `M0 32 L${slant} 2.6 Q${slant + 3} 0 ${slant + 7} 0 H${width - 6} A6 6 0 0 1 ${width} 6 V40 H0 Z`;
+}
+
 function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => void }) {
   return (
-    <div className="absolute right-[76px] top-[110px] flex items-end" role="tablist" aria-label="Selected projects">
+    <div
+      className="absolute right-[76.4px] top-[110px] h-[40px] w-[308.6px]"
+      role="tablist"
+      aria-label="Selected projects"
+    >
       {selectedWork.map((project, i) => {
+        const shape = TAB_SHAPES[i];
+        const width = shape.right - shape.left;
         const on = i === active;
         return (
           <button
@@ -81,12 +101,16 @@ function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => v
             aria-selected={on}
             aria-label={project.title}
             onClick={() => onSelect(i)}
-            className={`h-[32px] transition-colors duration-300 ${
-              on
-                ? "w-[97px] bg-red [clip-path:polygon(0_100%,39px_0,calc(100%-8px)_0,100%_8px,100%_100%)]"
-                : "w-[68px] bg-paper shadow-[0_-1px_3px_rgba(0,0,0,0.05)] [clip-path:polygon(0_100%,6px_0,calc(100%-8px)_0,100%_8px,100%_100%)] hover:bg-zinc-100"
-            } ${i > 0 ? "ml-[3px]" : ""}`}
-          />
+            className="group absolute top-0 h-[40px] [filter:drop-shadow(0_0_5px_rgba(0,0,0,0.13))]"
+            style={{ left: shape.left, width, zIndex: selectedWork.length - i }}
+          >
+            <svg width={width} height="40" viewBox={`0 0 ${width} 40`} aria-hidden="true" className="block">
+              <path
+                d={tabPath(shape.slant, width)}
+                className={`transition-colors duration-300 ${on ? "fill-red" : "fill-paper group-hover:fill-zinc-100"}`}
+              />
+            </svg>
+          </button>
         );
       })}
     </div>
@@ -136,7 +160,7 @@ export default function SelectedWork() {
             Selected Work
           </h2>
           <Tabs active={active} onSelect={select} />
-          <article className="card-dots absolute left-[56px] right-[56px] top-[142px] h-[591px] overflow-hidden rounded-t-[12px] border-t-[6px] border-red bg-paper shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.04)]">
+          <article className="card-dots absolute left-[56px] right-[56px] top-[142px] z-10 h-[591px] overflow-hidden rounded-t-[12px] border-t-[6px] border-red bg-paper shadow-[0_0_10px_rgba(0,0,0,0.1)]">
             {selectedWork.map((project, i) => (
               <div
                 key={project.title}
@@ -160,7 +184,7 @@ export default function SelectedWork() {
           {selectedWork.map((project) => (
             <article
               key={project.title}
-              className="card-dots overflow-hidden rounded-t-[12px] border-t-[6px] border-red bg-paper p-5 pb-0 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_8px_24px_rgba(0,0,0,0.04)]"
+              className="card-dots overflow-hidden rounded-t-[12px] border-t-[6px] border-red bg-paper p-5 pb-0 shadow-[0_0_10px_rgba(0,0,0,0.1)]"
             >
               <CardBody project={project} />
             </article>
