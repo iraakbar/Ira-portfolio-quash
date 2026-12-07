@@ -1,43 +1,35 @@
-import { hero, links } from "@/content/site";
+import { hero } from "@/content/home";
 
+// Positions are from the 1280px Figma frame (below the 110px nav), from 1024px up.
 export default function Hero() {
   return (
-    <section className="page-x pt-[12vh] text-center">
-      <p className="text-lead text-grey">{hero.intro}</p>
-
-      <div className="relative mt-6">
-        {/* Decorative ASCII shape behind the headline. An image, so search engines skip it. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -inset-y-6 flex select-none items-center justify-center overflow-hidden"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG, no optimisation needed */}
-          <img
-            src="/ascii-shape.svg"
-            alt=""
-            className="w-[360px] max-w-none [mask-image:radial-gradient(closest-side,#000_55%,transparent)] md:w-[576px]"
-          />
-        </div>
-        <h1 className="relative font-serif text-display">
-          {hero.line1}
-          <br />
-          {hero.line2}
-        </h1>
-      </div>
-
-      <p className="mx-auto mt-14 max-w-[720px] text-statement text-grey">
-        {hero.statement}
-        <br />
-        <span className="text-ink">{hero.highlight}</span>
+    <section className="relative mx-auto max-w-[1280px] px-4 pb-16 pt-16 lg:h-[460px] lg:p-0">
+      <h1 className="lg:absolute lg:left-[98px] lg:top-[228px]">
+        <span className="block text-[20px] leading-[20px] tracking-[-0.04em] text-zinc-900">{hero.lead}</span>
+        <span className="mt-[11px] block font-serif text-[52px] italic leading-[64px] text-zinc-900 lg:text-[64px]">
+          {hero.word}
+        </span>
+      </h1>
+      <p className="mt-[11px] text-[20px] leading-[20px] tracking-[-0.04em] text-zinc-900 lg:absolute lg:left-[98px] lg:top-[346px] lg:mt-0">
+        {hero.sub}
       </p>
-      <a
-        href={links.resume}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="pill-button mt-8"
-      >
-        Resume
-      </a>
+
+      <div className="mt-12 lg:absolute lg:right-[102.5px] lg:top-[285px] lg:mt-0">
+        <p className="text-[16px] leading-[16px] tracking-[-0.04em] text-zinc-600">{hero.previously}</p>
+        <p className="mt-[14.5px] text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-950">
+          {hero.roleBefore}
+          <a
+            href={hero.roleHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-red transition-opacity hover:opacity-70"
+          >
+            {hero.roleCompany}
+          </a>
+          <br />
+          {hero.focus}
+        </p>
+      </div>
     </section>
   );
 }

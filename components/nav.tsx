@@ -1,73 +1,80 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { links } from "@/content/site";
 
-const linkClass = "transition-colors hover:text-grey";
+const items = [
+  { label: "Home", href: "/" },
+  // All Work and Explorations get their own pages later; placeholders for now.
+  { label: "All Work", href: "/#work" },
+  { label: "Explorations", href: "/coming-soon" },
+];
 
 // Sticky header: hides while scrolling down, comes back on any scroll up.
 export default function Nav() {
+  const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
       if (Math.abs(y - last) < 4) return;
-      setHidden(y > last && y > 80);
-      setScrolled(y > 0);
+      setHidden(y > last && y > 110);
       last = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const linkClass = "transition-colors hover:text-zinc-900";
+
   return (
     <header
-      className={`sticky top-0 z-50 bg-paper transition-[transform,border-color] duration-300 ${
-        scrolled ? "border-b border-line" : "border-b border-transparent"
-      } ${hidden ? "-translate-y-full" : "translate-y-0"}`}
+      className={`sticky top-0 z-50 bg-zinc-50 transition-transform duration-300 ${
+        hidden ? "-translate-y-full" : "translate-y-0"
+      }`}
     >
       <nav
         aria-label="Main"
-        className="page-x flex items-center justify-between gap-4 py-5 text-[15px] font-medium"
-        // Keep the header visible while someone tabs through its links.
         onFocus={() => setHidden(false)}
+        className="relative mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-4 lg:block lg:h-[110px] lg:px-0"
       >
-        <Link href="/" className={`flex items-center gap-3 ${linkClass}`}>
-          <Image
-            src="/avatar-ira.webp"
-            alt=""
-            width={44}
-            height={44}
-            priority
-            className="h-11 w-11 rounded-full object-cover"
-          />
-          <span className="sr-only tab:not-sr-only">Ira&apos;s Portfolio</span>
+        <Link
+          href="/"
+          className="font-serif text-[30px] italic leading-[30px] tracking-[-0.03em] text-zinc-900 lg:absolute lg:left-[56px] lg:top-[40px]"
+        >
+          Ira.
         </Link>
-        <ul className="flex items-center gap-5 rounded-full border border-line bg-paper px-5 py-2.5">
+        <ul className="flex h-[38px] items-center gap-5 text-[14px] font-medium uppercase leading-none text-zinc-500 lg:absolute lg:right-[56px] lg:top-[36px] lg:gap-8 lg:text-[16px]">
+          {items.map((item) => {
+            const active = item.href === pathname;
+            return (
+              <li key={item.label} className="hidden lg:block">
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={active ? "text-red" : linkClass}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            );
+          })}
           <li>
-            <a
-              href={links.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
+            <a href={links.resume} target="_blank" rel="noopener noreferrer" className={linkClass}>
               Resume
             </a>
           </li>
           <li>
-            <Link href="/#work" className={linkClass}>
-              Work
-            </Link>
-          </li>
-          <li>
-            <Link href="/#contact" className={linkClass}>
-              Contact
-            </Link>
+            <a
+              href={links.email}
+              className="flex h-[38px] items-center rounded-full bg-paper px-[18px] shadow-[0_8px_16px_-4px_rgba(255,96,64,0.45)] transition-colors hover:text-zinc-900"
+            >
+              Say Hello!
+            </a>
           </li>
         </ul>
       </nav>

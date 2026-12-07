@@ -10,6 +10,22 @@
   --line: #e4e4e4; /* hairline dividers */
   --wash: #f4f3f3; /* image frames and placeholders */
   --ascii: #c9cdd3; /* ASCII shape behind the hero */
+
+  /* Figma redesign palette (zinc greys + pure red). */
+  --zinc-50: #fafafa; /* page background */
+  --zinc-100: #f4f4f5; /* grid bands, polaroid frames */
+  --zinc-200: #e4e4e7; /* grid lines, quote marks */
+  --zinc-300: #d4d4d8; /* card dot grid */
+  --zinc-400: #a1a1aa;
+  --zinc-500: #71717a; /* nav, labels */
+  --zinc-600: #52525b; /* secondary text */
+  --zinc-900: #18181b; /* body text, footer */
+  --zinc-950: #09090b;
+  --red: #ff0000; /* accent */
+  --tab-yellow: #fbda8d;
+  --tab-coral: #fb8d8d;
+  --tab-arrow: #e0a51c;
+  --spiral: #797979;
 }
 
 @layer base {
@@ -19,7 +35,7 @@
 
   body {
     color: var(--ink);
-    background-color: var(--paper);
+    background-color: var(--zinc-50);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -55,6 +71,38 @@
   /* Outlined pill button, as used for Resume. */
   .pill-button {
     @apply inline-flex items-center gap-1.5 rounded-full border border-ink bg-paper px-6 py-2.5 text-[15px] font-medium transition-colors hover:bg-ink hover:text-paper;
+  }
+
+  /* Grid paper band from the Figma design: 40px columns lined up with the 1280px frame. */
+  .grid-band {
+    background-color: var(--zinc-100);
+    background-image:
+      linear-gradient(var(--zinc-200) 1px, transparent 1px),
+      linear-gradient(90deg, var(--zinc-200) 1px, transparent 1px);
+    background-size: 40px 32.4px;
+    background-position: calc(50% - 599px) 0;
+  }
+
+  /* Same grid in the Out of Office band, which is offset 12px in the design. */
+  .grid-band-ooo {
+    background-position: calc(50% - 587px) 0;
+  }
+
+  /* Grid paper notebook page. */
+  .notebook-page {
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--zinc-200) 1px, transparent 1px),
+      linear-gradient(90deg, var(--zinc-200) 1px, transparent 1px);
+    background-size: 31.3px 28px;
+    background-position: 16.5px 15.5px;
+  }
+
+  /* Dot grid on the Selected Work card. */
+  .card-dots {
+    background-image: radial-gradient(circle, var(--zinc-300) 1.4px, transparent 1.6px);
+    background-size: 43px 45px;
+    background-position: -17px 18px;
   }
 
   /* Rounded grey frame that holds work and Elsewhere images. */

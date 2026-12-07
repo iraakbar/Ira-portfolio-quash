@@ -15,7 +15,7 @@ export const links = {
 };
 
 // Small notice shown at the very top of every page. Set to "" to hide it.
-export const siteBanner = "This portfolio isn't fully updated yet. I'm really trying to update it asap!";
+export const siteBanner = "";
 
 export const seo = {
   title: "Ira Akbar · Senior Product Designer | Hunar.ai",

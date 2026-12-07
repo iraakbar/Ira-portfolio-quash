@@ -18,6 +18,22 @@ const config: Config = {
       line: "var(--line)",
       wash: "var(--wash)",
       ascii: "var(--ascii)",
+      zinc: {
+        50: "var(--zinc-50)",
+        100: "var(--zinc-100)",
+        200: "var(--zinc-200)",
+        300: "var(--zinc-300)",
+        400: "var(--zinc-400)",
+        500: "var(--zinc-500)",
+        600: "var(--zinc-600)",
+        900: "var(--zinc-900)",
+        950: "var(--zinc-950)",
+      },
+      red: "var(--red)",
+      "tab-yellow": "var(--tab-yellow)",
+      "tab-coral": "var(--tab-coral)",
+      "tab-arrow": "var(--tab-arrow)",
+      spiral: "var(--spiral)",
     },
     extend: {
       fontFamily: {

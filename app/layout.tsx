@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { Instrument_Serif } from "next/font/google";
+import { Playfair_Display } from "next/font/google";
 import { googleSiteVerification, links, seo, siteBanner, siteUrl } from "@/content/site";
 import "./globals.css";
 
-// Display serif for the hero headline only.
-const serif = Instrument_Serif({ weight: "400", subsets: ["latin"], variable: "--font-serif" });
+// Display serif (italic) for the logo, "experiences" and project titles.
+const serif = Playfair_Display({
+  weight: "400",
+  style: "italic",
+  subsets: ["latin"],
+  variable: "--font-serif",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
