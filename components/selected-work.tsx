@@ -8,6 +8,8 @@ import { type SelectedProject, selectedWork } from "@/content/home";
 // Scroll distance (px) spent on each project while the card is pinned (desktop).
 const STEP = 520;
 const FRAME = 800; // section height in the 1280px Figma frame
+// Extra scroll held on the last project before the page moves on.
+const END_HOLD = 360;
 
 function ProjectLink({ project, className }: { project: SelectedProject; className: string }) {
   const content = (
@@ -161,7 +163,7 @@ export default function SelectedWork() {
       <div
         ref={outer}
         className="relative hidden lg:block"
-        style={{ height: FRAME + STEP * (selectedWork.length - 1) }}
+        style={{ height: FRAME + STEP * (selectedWork.length - 1) + END_HOLD }}
       >
         <div className="sticky top-0 mx-auto h-[800px] max-w-[1280px]">
           <h2

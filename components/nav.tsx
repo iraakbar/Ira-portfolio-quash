@@ -71,9 +71,12 @@ export default function Nav() {
           <li>
             <a
               href={links.email}
-              className="flex h-[38px] items-center rounded-full bg-paper px-[18px] shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900"
+              aria-label="Say hello: email helloiraakbar@gmail.com"
+              className="group grid h-[38px] items-center rounded-full bg-paper px-[18px] shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900"
             >
-              Say Hello!
+              {/* Both labels share one grid cell so the pill keeps its width when it swaps. */}
+              <span className="col-start-1 row-start-1 group-hover:invisible group-focus-visible:invisible">Say Hello!</span>
+              <span className="invisible col-start-1 row-start-1 group-hover:visible group-focus-visible:visible">Say Yello!</span>
             </a>
           </li>
         </ul>
