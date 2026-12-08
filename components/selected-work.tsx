@@ -43,12 +43,14 @@ function CardBody({ project, priority }: { project: SelectedProject; priority?: 
           </span>
         ))}
       </p>
-      <h3 className="mt-6 font-serif text-[34px] italic leading-[40px] tracking-[-0.04em] text-zinc-900 lg:absolute lg:left-[42px] lg:top-[225px] lg:mt-0 lg:max-w-[420px] lg:text-[40px]">
-        {project.title}
-      </h3>
-      <p className="mt-3 text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600 lg:absolute lg:left-[42px] lg:top-[275.5px] lg:mt-0 lg:max-w-[400px]">
-        {project.description}
-      </p>
+      <div className="mt-6 lg:absolute lg:left-[42px] lg:top-[218.6px] lg:mt-0 lg:max-w-[440px]">
+        <h3 className="whitespace-pre-line font-serif text-[34px] italic leading-[44px] tracking-[-0.04em] text-zinc-900 lg:text-[40px] lg:leading-[53px]">
+          {project.title}
+        </h3>
+        <p className="mt-[3px] text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600 lg:max-w-[400px]">
+          {project.description}
+        </p>
+      </div>
       <ProjectLink
         project={project}
         className="mt-8 inline-flex items-center text-[20px] leading-[20px] tracking-[-0.03em] text-zinc-600 transition-colors hover:text-red lg:absolute lg:left-[42px] lg:top-[520px] lg:mt-0"
@@ -67,31 +69,25 @@ function CardBody({ project, priority }: { project: SelectedProject; priority?: 
   );
 }
 
-// Folder tabs, right-aligned above the card (Figma: x 895–1204, y 1200–1232). Each divider is tucked
-// behind the one to its left and behind the card; the active project's tab is red.
-// Geometry: [left edge at the bottom, right edge] in px from x 895; the first tab has the long slant.
-const TAB_SHAPES = [
-  { left: 0, right: 97, slant: 33.5 },
-  { left: 84.8, right: 167.4, slant: 20 },
-  { left: 155.2, right: 238, slant: 20 },
-  { left: 225.8, right: 308.6, slant: 20 },
-];
+// Folder tabs, right-aligned above the card (Figma: bottoms from x 790, every 76.7px, 100px wide,
+// y 1200–1232). The active project's tab is red and sits in front; the others stack towards it.
+const TAB_PITCH = 76.7;
+const TAB_W = 100;
 
-function tabPath(slant: number, width: number) {
-  // Slanted left side with a softened top-left corner, 6px radius top-right; runs 8px under the card.
-  return `M0 32 L${slant} 2.6 Q${slant + 3} 0 ${slant + 7} 0 H${width - 6} A6 6 0 0 1 ${width} 6 V40 H0 Z`;
-}
+// Trapezoid: long slant on the left, short slant on the right, 6px rounded top corners.
+const TAB_PATH =
+  "M0 32 L22.5 3.2 Q25 0 29 0 H83 Q87 0 88 3.6 L100 32 V40 H0 Z";
 
 function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => void }) {
+  const count = selectedWork.length;
   return (
     <div
-      className="absolute right-[76.4px] top-[110px] h-[40px] w-[308.6px]"
+      className="absolute top-[110px] h-[40px]"
+      style={{ right: 1280 - (790 + TAB_PITCH * (count - 1) + TAB_W), width: TAB_PITCH * (count - 1) + TAB_W }}
       role="tablist"
       aria-label="Selected projects"
     >
       {selectedWork.map((project, i) => {
-        const shape = TAB_SHAPES[i];
-        const width = shape.right - shape.left;
         const on = i === active;
         return (
           <button
@@ -99,14 +95,14 @@ function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => v
             type="button"
             role="tab"
             aria-selected={on}
-            aria-label={project.title}
+            aria-label={project.title.replace("\\n", " ")}
             onClick={() => onSelect(i)}
-            className="group absolute top-0 h-[40px] [filter:drop-shadow(0_0_5px_rgba(0,0,0,0.13))]"
-            style={{ left: shape.left, width, zIndex: selectedWork.length - i }}
+            className="group absolute top-0 h-[40px] w-[100px] [filter:drop-shadow(0_0_5px_rgba(0,0,0,0.13))]"
+            style={{ left: i * TAB_PITCH, zIndex: count - Math.abs(i - active) }}
           >
-            <svg width={width} height="40" viewBox={`0 0 ${width} 40`} aria-hidden="true" className="block">
+            <svg width={TAB_W} height="40" viewBox="0 0 100 40" aria-hidden="true" className="block">
               <path
-                d={tabPath(shape.slant, width)}
+                d={TAB_PATH}
                 className={`transition-colors duration-300 ${on ? "fill-red" : "fill-paper group-hover:fill-zinc-100"}`}
               />
             </svg>

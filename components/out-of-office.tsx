@@ -1,14 +1,35 @@
-import Image from "next/image";
-import { outOfOffice } from "@/content/home";
+"use client";
 
-// The polaroid collage is one image cut from Ira's Figma export (its captions use Figma Hand,
-// which isn't available on the web). Its grid band carries on past the 1280px frame.
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { outOfOffice, polaroids } from "@/content/home";
+
+// Collage drawn at its Figma size (1280 × 764) and scaled down to fit narrower screens.
+const STAGE_W = 1280;
+const STAGE_H = 764;
+const FRAME_W = 219;
+const FRAME_H = 311.2;
+
 export default function OutOfOffice() {
+  const holder = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = holder.current;
+    if (!el) return;
+    const fit = () => setScale(Math.min(1, el.clientWidth / STAGE_W));
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section aria-labelledby="ooo-heading" className="relative pt-20 lg:pt-0">
+      {/* On screens wider than the frame the grid band carries on to the edges. */}
       <div
         aria-hidden="true"
-        className="grid-band grid-band-ooo absolute inset-x-0 bottom-0 top-[452.5px] hidden min-[1281px]:block"
+        className="grid-band grid-band-ooo absolute inset-x-0 bottom-0 top-[452px] hidden min-[1281px]:block"
       />
       <div className="relative mx-auto max-w-[1280px]">
         <div className="px-4 text-center lg:h-[110px] lg:px-0">
@@ -22,14 +43,39 @@ export default function OutOfOffice() {
             {outOfOffice.title}
           </p>
         </div>
-        <Image
-          src="/home/out-of-office.webp"
-          alt={outOfOffice.collageAlt}
-          width={3840}
-          height={2292}
-          sizes="(min-width: 1280px) 1280px, 100vw"
-          className="mt-6 block h-auto w-full lg:mt-0"
-        />
+
+        <div ref={holder} className="mt-6 lg:mt-0" style={{ height: STAGE_H * scale }}>
+          <ul
+            className="relative origin-top-left"
+            style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}
+          >
+            <li aria-hidden="true" className="grid-band absolute bottom-0 left-0 top-[342px] w-[1252px] !bg-[position:33px_0]" />
+            {polaroids.map((p, i) => (
+              <li
+                key={p.image}
+                className="absolute z-[var(--z)] hover:z-50 focus-within:z-50"
+                style={{ left: p.left, top: p.top, "--z": i + 1, transformOrigin: "0 0", transform: `rotate(${p.rotate}deg)` } as React.CSSProperties}
+              >
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block shadow-[0_1px_6px_rgba(0,0,0,0.14)] transition duration-200 ease-out hover:-translate-y-2 hover:scale-[1.06] hover:shadow-[0_12px_28px_rgba(0,0,0,0.22)] focus-visible:-translate-y-2 focus-visible:scale-[1.06]"
+                  style={{ width: FRAME_W, height: FRAME_H }}
+                >
+                  <Image
+                    src={p.image}
+                    alt={p.alt}
+                    width={657}
+                    height={934}
+                    sizes="(min-width: 1280px) 219px, 18vw"
+                    className="h-full w-full"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

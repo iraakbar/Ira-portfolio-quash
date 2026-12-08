@@ -73,34 +73,47 @@ export const selectedWork: SelectedProject[] = [
     imageAlt: "Hunar Voice campaign setup screen with the calling agent and campaign forecast",
   },
   {
-    meta: ["Conversational AI", "Forward Deployed Designer", "2026"],
-    title: "Voice AI for Construction Workers",
-    description: "When apps are a barrier, conversation becomes the interface.",
-    linkLabel: "Case Study",
-    href: "/coming-soon",
-    external: false,
-    image: "/work/conversational-design.webp",
-    imageAlt: "Voice recruiter conversation flow for construction workers",
+    meta: ["Fintech", "UX Designer", "2023"],
+    title: "Kotak Neo App",
+    description: "A chat assistant for stock and mutual fund investing that informed the beta launch.",
+    linkLabel: "Download App",
+    href: "https://neo.kotaksecurities.com/",
+    external: true,
+    image: "/work/kotak-neo.webp",
+    imageAlt: "Kotak Neo SIP calculator and stock basket screens",
   },
   {
-    meta: ["AI Hiring / B2B", "Lead Designer", "2025"],
-    title: "Hunar Connect",
-    description: "Making complex hiring workflows easier to run, used by 50+ clients.",
-    linkLabel: "Case Study",
-    href: "/coming-soon",
-    external: false,
-    image: "/work/hunar-connect.webp",
-    imageAlt: "Hunar Connect hiring CRM",
-  },
-  {
-    meta: ["Legal AI", "Product Designer", "2023"],
-    title: "JIVA",
-    description: "Designing for a courtroom where every minute counts.",
-    linkLabel: "Case Study",
+    meta: ["Judiciary", "Sr Designer", "2023"],
+    // Line break as in the design.
+    title: "Judges Intelligence\nVirtual Assistant",
+    description:
+      "Judges at the Karnataka High Court had minutes per hearing. I designed an assistant that finds the exact section and the right version, fast.",
+    linkLabel: "View Platform",
     href: "/case-study/jiva",
     external: true,
     image: "/work/jiva.webp",
-    imageAlt: "JIVA legal research assistant interface",
+    imageAlt: "JIVA legal research assistant showing an Act with its amendment history",
+  },
+  {
+    meta: ["E-commerce / B2B", "Jr Designer", "2022"],
+    title: "BLR Pulse App",
+    description:
+      "After COVID, unplanned purchases at Bengaluru Airport fell from 25% to 14%. We brought the airport’s offers to flyers’ phones.",
+    linkLabel: "View Platform",
+    href: "/case-study/bial-pulse",
+    external: true,
+    image: "/work/bial-pulse.webp",
+    imageAlt: "BLR Pulse app home screen with flight status and rewards",
+  },
+  {
+    meta: ["Analytics / B2B", "Sr Designer", "2023"],
+    title: "Apperture AI",
+    description: "A spreadsheet-style way to query data that shaped the product’s next phase.",
+    linkLabel: "View Platform",
+    href: "https://apperture.io/",
+    external: true,
+    image: "/work/apperture.webp",
+    imageAlt: "Apperture SQL editor with a spreadsheet view and an AI query prompt",
   },
 ];
 
@@ -121,9 +134,62 @@ export const hats = {
   ],
 };
 
+export type Polaroid = {
+  image: string;
+  alt: string;
+  href: string;
+  // Frame position in the 1280 × 764 collage, from the Figma frame.
+  left: number;
+  top: number;
+  rotate: number;
+};
+
+// In paint order (last is on top), as in the design.
+export const polaroids: Polaroid[] = [
+  {
+    image: "/home/polaroids/mini-series.webp",
+    alt: "Watch my mini-series: a still of Ira in a red top",
+    href: "https://www.instagram.com/jhatpatmicrofilms/",
+    left: 291.9,
+    top: 43.4,
+    rotate: 1.2,
+  },
+  {
+    image: "/home/polaroids/ai-summit.webp",
+    alt: "Recently at the AI Summit: Ira speaking on stage",
+    href: "https://lnkd.in/p/g_XQPnjX",
+    left: 499,
+    top: 103.1,
+    rotate: -2.72,
+  },
+  {
+    image: "/home/polaroids/karaoke.webp",
+    alt: "At my favourite karaoke bar: Ira singing",
+    href: links.youtube,
+    left: 70,
+    top: 127.5,
+    rotate: -5.29,
+  },
+  {
+    image: "/home/polaroids/sketchbook.webp",
+    alt: "My 55th hobby: a sketchbook page of headpiece drawings",
+    href: links.instagram,
+    left: 726.3,
+    top: 140.5,
+    rotate: 0,
+  },
+  {
+    image: "/home/polaroids/pizza.webp",
+    alt: "Hosting my 148th party: homemade pizzas on the table",
+    // No link yet; opens the photo.
+    href: "/home/polaroids/pizza.webp",
+    left: 936.7,
+    top: 37,
+    rotate: 4.77,
+  },
+];
+
 export const outOfOffice = {
   label: "Out of office",
   title: "Outside of work I am a freakin’ maniac!",
-  collageAlt:
-    "Polaroids: singing at my favourite karaoke bar, a still from my mini-series, speaking at the AI Summit, a page from my sketchbook (my 55th hobby), and the food from my 148th party.",
 };

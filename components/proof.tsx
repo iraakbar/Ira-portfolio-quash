@@ -23,13 +23,16 @@ function Card({ item, slot }: { item: CardQuote; slot: (typeof slots)[number] })
         zIndex: slot.z,
       }}
     >
-      <span
+      <svg
         aria-hidden="true"
-        className="absolute left-[7px] top-[-10px] font-sans text-[160px] font-semibold leading-none text-zinc-200"
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        className="absolute left-[23.5px] top-[22px] fill-[#9c9ba2]"
       >
-        “
-      </span>
-      <blockquote className="absolute left-[23px] right-[23px] top-[55px] text-[18px] leading-[24px] tracking-[-0.035em] text-zinc-900">
+        <path d="M0 20V11.5C0 5.5 2.8 1.6 8.2 0L9.1 2.2C6.2 3.5 4.8 5.6 4.6 8.6H9V20H0ZM11 20V11.5C11 5.5 13.8 1.6 19.2 0L20 2.2C17.2 3.5 15.8 5.6 15.6 8.6H20V20H11Z" />
+      </svg>
+      <blockquote className="absolute left-[23px] right-[23px] top-[59.3px] text-[18px] leading-[24px] tracking-[-0.035em] text-zinc-900">
         {item.quote}
       </blockquote>
       <figcaption className="absolute left-[23px] top-[220px]">
