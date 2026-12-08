@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { disha } from "@/content/home";
 
 // Pinned section from the Figma frame (1280 × 926). It starts with no paragraph highlighted; each of
-// the 4 scroll steps highlights the next one and flips the paper stack (steps 3 and 4 share page 3).
+// the 4 scroll steps highlights the next one and flips the paper stack to that step's page.
 const FRAME = 926;
 const STEP = 420;
 const END_HOLD = 240;

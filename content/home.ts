@@ -286,10 +286,11 @@ export const disha = {
     },
   ],
   cta: { label: "Try Disha", href: "https://disha.hunar.ai/" },
-  // Three pages for the paper stack (images to come from Ira). Steps 3 and 4 share page 3.
+  // One page per scroll step for the paper stack.
   pages: [
-    { image: null as string | null, alt: "Disha page 1" },
-    { image: null as string | null, alt: "Disha page 2" },
-    { image: null as string | null, alt: "Disha page 3" },
-  ],
+    { image: "/home/disha/page-1.webp", alt: "Disha ad with a QR code, and thank-you messages from job seekers Ira counselled" },
+    { image: "/home/disha/page-2.webp", alt: "How Might We board grouping job seeker problems into Disha features" },
+    { image: "/home/disha/page-3.webp", alt: "Disha north star and 3-month plan diagrams" },
+    { image: "/home/disha/page-4.webp", alt: "Disha app screen giving CV feedback with a voice reply" },
+  ] as { image: string | null; alt: string }[],
 };
