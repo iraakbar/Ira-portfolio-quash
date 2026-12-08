@@ -12,30 +12,20 @@ const END_HOLD = 240;
 // Paragraph tops in the frame.
 const STEP_TOPS = [321.5, 399.5, 504.5, 612.5];
 
-// One sheet in the stack. Sheets are stacked in order with the current one on top; when the
-// step moves on, the top sheet lifts from its bottom edge and flips up over the top, revealing
-// the next sheet underneath. Scrolling back flips it down again.
+// One sheet in the stack, with the current one on top. When the step moves on, the top sheet
+// lifts slightly and fades away to reveal the next one, like the polaroids and testimonials.
 function Page({ index, page }: { index: number; page: number }) {
   const item = disha.pages[index];
   const turned = index < page;
   return (
     <div
       aria-hidden={index !== page || undefined}
-      className="absolute inset-0 origin-top bg-paper shadow-[0_2px_8px_rgba(0,0,0,0.14)] transition-transform duration-[900ms] ease-[cubic-bezier(0.45,0.05,0.25,1)] [backface-visibility:hidden]"
-      style={{
-        zIndex: disha.pages.length - index,
-        // Stacked a hair apart in depth; a turned sheet lifts towards the viewer and over the top.
-        transform: `translateZ(${(disha.pages.length - index) * 0.5}px) rotateX(${turned ? 178 : 0}deg)`,
-      }}
+      className={`absolute inset-0 bg-paper shadow-[0_2px_8px_rgba(0,0,0,0.14)] transition duration-[450ms] ease-out ${
+        turned ? "-translate-x-2 -translate-y-3 -rotate-1 opacity-0" : "opacity-100"
+      }`}
+      style={{ zIndex: disha.pages.length - index }}
     >
       {item.image && <Image src={item.image} alt={item.alt} fill sizes="512px" className="object-cover" />}
-      {/* Light falls across the sheet as it curls up. */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent transition-opacity duration-[900ms] ${
-          turned ? "opacity-100" : "opacity-0"
-        }`}
-      />
     </div>
   );
 }
@@ -95,7 +85,7 @@ export default function Disha() {
               aria-hidden="true"
               className="absolute left-[102.3px] top-[175.8px] h-[663.5px] w-[523.9px] origin-top-left -rotate-[0.57deg] bg-paper shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
             />
-            <div className="absolute left-[93px] top-[200.6px] h-[663.8px] w-[512.1px] origin-top-left -rotate-[3.87deg] [perspective:1800px] [transform-style:preserve-3d]">
+            <div className="absolute left-[93px] top-[200.6px] h-[663.8px] w-[512.1px] origin-top-left -rotate-[3.87deg]">
               {disha.pages.map((_, i) => (
                 <Page key={i} index={i} page={page} />
               ))}
