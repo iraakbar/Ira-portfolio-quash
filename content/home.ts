@@ -88,6 +88,18 @@ export const selectedWork: SelectedProject[] = [
     imageBox: { left: 556, top: 63, width: 570, height: 529 },
   },
   {
+    meta: ["E-commerce / B2B", "Jr Designer", "2022"],
+    title: "BLR Pulse App",
+    description:
+      "After COVID, unplanned purchases at Bengaluru Airport fell from 25% to 14%. We brought the airport’s offers to flyers’ phones.",
+    linkLabel: "View Case Study",
+    href: "/case-studies/bial-pulse.pdf",
+    external: true,
+    image: "/home/work/blr-pulse.webp",
+    imageAlt: "BLR Pulse app home screen with flight status and rewards",
+    imageBox: { left: 669, top: 6, width: 438, height: 586 },
+  },
+  {
     meta: ["Judiciary", "Sr Designer", "2023"],
     // Line break as in the design.
     title: "Judges Intelligence\nVirtual Assistant",
@@ -99,18 +111,6 @@ export const selectedWork: SelectedProject[] = [
     image: "/home/work/jiva.webp",
     imageAlt: "JIVA legal research assistant showing an Act with its amendment history",
     imageBox: { left: 491, top: 35, width: 690, height: 555 },
-  },
-  {
-    meta: ["E-commerce / B2B", "Jr Designer", "2022"],
-    title: "BLR Pulse App",
-    description:
-      "After COVID, unplanned purchases at Bengaluru Airport fell from 25% to 14%. We brought the airport’s offers to flyers’ phones.",
-    linkLabel: "View Case Study",
-    href: "/case-studies/bial-pulse.pdf",
-    external: true,
-    image: "/home/work/blr-pulse.webp",
-    imageAlt: "BLR Pulse app home screen with flight status and rewards",
-    imageBox: { left: 669, top: 6, width: 438, height: 586 },
   },
   {
     meta: ["Analytics / B2B", "Sr Designer", "2023"],
