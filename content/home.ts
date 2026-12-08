@@ -201,3 +201,34 @@ export const outOfOffice = {
   label: "Out of office",
   title: "Outside of work I am a freakin’ maniac!",
 };
+
+export const disha = {
+  label: "Design? Product? Tech? GTM?",
+  title: "My own little experiment in going from idea to market.",
+  question: "What if everyone had a career counsellor?",
+  // One entry per scroll step; each line is a line break as in the design.
+  steps: [
+    { lines: ["Disha was my attempt at democratising career", "guidance for India’s frontline workforce."] },
+    {
+      lines: [
+        "Before building it, I lived it.",
+        "Personally counselled job seekers and validated",
+        "the idea through a concierge MVP.",
+      ],
+    },
+    {
+      lines: ["Then I designed, coded and shipped a live product", "using AI. And took it to the world."],
+      aside: "(Dont judge)",
+    },
+    {
+      lines: ["Experimented with marketing and distribution to", "reach real users and that was realllly tough! 🤯"],
+    },
+  ],
+  cta: { label: "Try Disha", href: "https://disha.hunar.ai/" },
+  // Three pages for the paper stack (images to come from Ira). Steps 3 and 4 share page 3.
+  pages: [
+    { image: null as string | null, alt: "Disha page 1" },
+    { image: null as string | null, alt: "Disha page 2" },
+    { image: null as string | null, alt: "Disha page 3" },
+  ],
+};

@@ -29,17 +29,17 @@ export default function OutOfOffice() {
       {/* On screens wider than the frame the grid band carries on to the edges. */}
       <div
         aria-hidden="true"
-        className="grid-band grid-band-ooo absolute inset-x-0 bottom-0 top-[452px] hidden min-[1281px]:block"
+        className="grid-band grid-band-ooo absolute inset-x-0 bottom-0 top-[469px] hidden min-[1281px]:block"
       />
       <div className="relative mx-auto max-w-[1280px]">
-        <div className="px-4 text-center lg:h-[110px] lg:px-0">
+        <div className="px-4 text-center lg:h-[127px] lg:px-0">
           <h2
             id="ooo-heading"
-            className="text-[16px] font-medium uppercase leading-[16px] text-zinc-500 lg:absolute lg:left-[calc(50%-29px)] lg:top-[42.4px] lg:-translate-x-1/2"
+            className="text-[16px] font-medium uppercase leading-[16px] text-zinc-500 lg:absolute lg:left-[calc(50%-29px)] lg:top-[59px] lg:-translate-x-1/2"
           >
             {outOfOffice.label}
           </h2>
-          <p className="mt-4 text-[22px] leading-[28px] tracking-[-0.04em] text-zinc-900 tab:text-[28px] lg:absolute lg:left-[calc(50%-17.5px)] lg:top-[76.2px] lg:mt-0 lg:-translate-x-1/2 lg:whitespace-nowrap">
+          <p className="mt-4 text-[22px] leading-[28px] tracking-[-0.04em] text-zinc-900 tab:text-[28px] lg:absolute lg:left-[calc(50%-17.5px)] lg:top-[93.2px] lg:mt-0 lg:-translate-x-1/2 lg:whitespace-nowrap">
             {outOfOffice.title}
           </p>
         </div>

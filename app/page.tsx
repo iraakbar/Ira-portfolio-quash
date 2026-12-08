@@ -1,4 +1,5 @@
 import Footer from "@/components/footer";
+import Disha from "@/components/disha";
 import Hats from "@/components/hats";
 import Hero from "@/components/hero";
 import Nav from "@/components/nav";
@@ -15,6 +16,7 @@ export default function Home() {
         <Hero />
         <Proof />
         <SelectedWork />
+        <Disha />
         <Hats />
         <OutOfOffice />
       </main>
