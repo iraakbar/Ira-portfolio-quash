@@ -10,11 +10,23 @@ const slots = [
   { left: 895, top: 120, rotate: 4.6, z: 2 }, // back right
 ];
 
-function Card({ item, slot }: { item: CardQuote; slot: (typeof slots)[number] }) {
+function Card({
+  item,
+  slot,
+  onPause,
+}: {
+  item: CardQuote;
+  slot: (typeof slots)[number];
+  onPause: (paused: boolean) => void;
+}) {
   const front = slot.z === 3;
   return (
     <figure
       aria-hidden={!front || undefined}
+      onMouseEnter={() => onPause(true)}
+      onMouseLeave={() => onPause(false)}
+      onFocus={() => onPause(true)}
+      onBlur={() => onPause(false)}
       className="absolute h-[291px] w-[276px] bg-zinc-50 shadow-[0_0_10px_rgba(0,0,0,0.1)] transition-all duration-500 ease-out"
       style={{
         right: 1280 - slot.left - 276,
@@ -55,29 +67,29 @@ function Card({ item, slot }: { item: CardQuote; slot: (typeof slots)[number] })
   );
 }
 
-// Grid band with the testimonial stack. The cards shuffle as the band scrolls through the screen.
+// Grid band with the testimonial stack. The cards shuffle every 2 seconds while the band is on
+// screen, and pause while someone hovers over (or tabs into) a card.
+const SHUFFLE_MS = 2000;
+
 export default function Proof() {
   const ref = useRef<HTMLElement>(null);
   const [step, setStep] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      const el = ref.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // Starts once the band's top passes the middle of the screen, so the first card is read first.
-      const progress = Math.min(1, Math.max(0, (vh * 0.5 - rect.top) / rect.height));
-      setStep(Math.min(cardQuotes.length - 1, Math.floor(progress * cardQuotes.length)));
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (paused || !visible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setStep((s) => (s + 1) % cardQuotes.length), SHUFFLE_MS);
+    return () => window.clearInterval(timer);
+  }, [paused, visible]);
 
   return (
     <section ref={ref} aria-label="What people say about me" className="grid-band overflow-hidden">
@@ -105,6 +117,7 @@ export default function Proof() {
                 key={item.name}
                 item={item}
                 slot={slots[(i - step + cardQuotes.length) % cardQuotes.length]}
+                onPause={setPaused}
               />
             ))}
           </div>
