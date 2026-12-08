@@ -55,16 +55,31 @@ function CardBody({ project, priority }: { project: SelectedProject; priority?: 
         project={project}
         className="mt-8 inline-flex items-center text-[20px] leading-[20px] tracking-[-0.03em] text-zinc-600 transition-colors hover:text-red lg:absolute lg:left-[42px] lg:top-[520px] lg:mt-0"
       />
-      <div className="relative mt-8 h-[260px] overflow-hidden rounded-tl-[8px] tab:h-[400px] lg:absolute lg:bottom-0 lg:left-[510px] lg:right-0 lg:top-[61px] lg:mt-0 lg:h-auto">
+      {/* Phones and tablets: the screenshot in a box below the copy. */}
+      <div className="relative mt-8 h-[260px] overflow-hidden tab:h-[400px] lg:hidden">
         <Image
           src={project.image}
           alt={project.imageAlt}
           fill
-          priority={priority}
-          sizes="(min-width: 1024px) 660px, 100vw"
-          className="object-cover object-left-top"
+          sizes="100vw"
+          className="object-contain object-left-top"
         />
       </div>
+      {/* Desktop: placed at its natural size as in the design; the card clips the overflow. */}
+      <Image
+        src={project.image}
+        alt={project.imageAlt}
+        width={project.imageBox.width}
+        height={project.imageBox.height}
+        priority={priority}
+        className="absolute hidden max-w-none lg:block"
+        style={{
+          left: project.imageBox.left,
+          top: project.imageBox.top,
+          width: project.imageBox.width,
+          height: project.imageBox.height,
+        }}
+      />
     </>
   );
 }

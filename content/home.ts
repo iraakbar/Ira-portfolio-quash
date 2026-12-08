@@ -59,6 +59,9 @@ export type SelectedProject = {
   external: boolean;
   image: string;
   imageAlt: string;
+  // Where the screenshot sits in the 1168 × 591 card on desktop, from Ira's frames
+  // (natural size; the card clips anything past its edges).
+  imageBox: { left: number; top: number; width: number; height: number };
 };
 
 export const selectedWork: SelectedProject[] = [
@@ -69,8 +72,9 @@ export const selectedWork: SelectedProject[] = [
     linkLabel: "View Platform",
     href: "https://hunar.ai/sign-up",
     external: true,
-    image: "/home/hunar-voice-ui.webp",
+    image: "/home/work/hunar-voice.webp",
     imageAlt: "Hunar Voice campaign setup screen with the calling agent and campaign forecast",
+    imageBox: { left: 507, top: 59, width: 674, height: 545 },
   },
   {
     meta: ["Fintech", "UX Designer", "2023"],
@@ -79,8 +83,9 @@ export const selectedWork: SelectedProject[] = [
     linkLabel: "Download App",
     href: "https://neo.kotaksecurities.com/",
     external: true,
-    image: "/work/kotak-neo.webp",
+    image: "/home/work/kotak-neo.webp",
     imageAlt: "Kotak Neo SIP calculator and stock basket screens",
+    imageBox: { left: 556, top: 63, width: 570, height: 529 },
   },
   {
     meta: ["Judiciary", "Sr Designer", "2023"],
@@ -91,8 +96,9 @@ export const selectedWork: SelectedProject[] = [
     linkLabel: "View Platform",
     href: "/case-study/jiva",
     external: true,
-    image: "/work/jiva.webp",
+    image: "/home/work/jiva.webp",
     imageAlt: "JIVA legal research assistant showing an Act with its amendment history",
+    imageBox: { left: 491, top: 35, width: 690, height: 555 },
   },
   {
     meta: ["E-commerce / B2B", "Jr Designer", "2022"],
@@ -102,8 +108,9 @@ export const selectedWork: SelectedProject[] = [
     linkLabel: "View Platform",
     href: "/case-study/bial-pulse",
     external: true,
-    image: "/work/bial-pulse.webp",
+    image: "/home/work/blr-pulse.webp",
     imageAlt: "BLR Pulse app home screen with flight status and rewards",
+    imageBox: { left: 669, top: 6, width: 438, height: 586 },
   },
   {
     meta: ["Analytics / B2B", "Sr Designer", "2023"],
@@ -112,8 +119,9 @@ export const selectedWork: SelectedProject[] = [
     linkLabel: "View Platform",
     href: "https://apperture.io/",
     external: true,
-    image: "/work/apperture.webp",
+    image: "/home/work/apperture.webp",
     imageAlt: "Apperture SQL editor with a spreadsheet view and an AI query prompt",
+    imageBox: { left: 460, top: 15, width: 708, height: 585 },
   },
 ];
 
