@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const INTERVAL_MS = 650;
+const INTERVAL_MS = 2000;
 
 // Cycles through words in place: the old word lifts out and the new one rises in with a soft
 // overshoot. Screen readers get the first word only; reduced motion keeps it still.
@@ -16,7 +16,8 @@ export default function RotatingWord({ words }: { words: string[] }) {
   }, [words.length]);
 
   return (
-    <span className="relative block overflow-hidden">
+    // Clipped above and below only, so long words and the italic overhang are never cut at the side.
+    <span className="relative block [clip-path:inset(-6px_-100vw_-14px_-40px)]">
       <span className="sr-only">{words[0]}</span>
       {/* Keeps the line height while the words are absolutely positioned. */}
       <span aria-hidden="true" className="invisible">
@@ -32,9 +33,9 @@ export default function RotatingWord({ words }: { words: string[] }) {
             aria-hidden="true"
             className={`absolute left-0 top-0 whitespace-nowrap ${
               state === "in"
-                ? "translate-y-0 opacity-100 transition-[transform,opacity] duration-[520ms] ease-[cubic-bezier(0.34,1.4,0.64,1)]"
+                ? "translate-y-0 opacity-100 transition-[transform,opacity] duration-[800ms] ease-[cubic-bezier(0.34,1.25,0.64,1)]"
                 : state === "out"
-                  ? "-translate-y-[55%] opacity-0 transition-[transform,opacity] duration-[320ms] ease-in"
+                  ? "-translate-y-[45%] opacity-0 transition-[transform,opacity] duration-[500ms] ease-in"
                   : "translate-y-[70%] opacity-0"
             }`}
           >
