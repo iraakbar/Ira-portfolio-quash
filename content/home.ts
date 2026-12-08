@@ -5,7 +5,8 @@ import { links } from "@/content/site";
 
 export const hero = {
   lead: "Ira’s designing",
-  word: "experiences",
+  // Cycles every 650ms; the first word is what the design shows and what screen readers hear.
+  words: ["experiences", "conversations", "products", "interfaces", "stories", "interactions", "workflows"],
   sub: "Across languages, literacy levels and mediums.",
   previously: "previously,",
   roleBefore: "Founding Product Designer @ ",

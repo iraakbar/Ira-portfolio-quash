@@ -1,3 +1,4 @@
+import RotatingWord from "@/components/rotating-word";
 import { hero } from "@/content/home";
 
 // Positions are from the 1280px Figma frame (below the 110px nav), from 1024px up.
@@ -7,7 +8,7 @@ export default function Hero() {
       <h1 className="lg:absolute lg:left-[98px] lg:top-[228px]">
         <span className="block text-[20px] leading-[20px] tracking-[-0.04em] text-zinc-900">{hero.lead}</span>
         <span className="mt-[11px] block font-serif text-[52px] italic leading-[64px] tracking-[-0.04em] text-zinc-900 lg:text-[64px]">
-          {hero.word}
+          <RotatingWord words={hero.words} />
         </span>
       </h1>
       <p className="mt-[11px] text-[20px] leading-[20px] tracking-[-0.04em] text-zinc-900 lg:absolute lg:left-[98px] lg:top-[346px] lg:mt-0">
