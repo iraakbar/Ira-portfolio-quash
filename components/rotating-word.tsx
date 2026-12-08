@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-const INTERVAL_MS = 2000;
+const INTERVAL_MS = 2400;
 
-// Cycles through words in place: the old word lifts out and the new one rises in with a soft
-// overshoot. Screen readers get the first word only; reduced motion keeps it still.
+// Cycles through words in place. All words share one grid cell so the line never reflows.
+// The old word drifts up and fades out first; only then does the new one rise in, so the two
+// never overlap. Screen readers get the first word; reduced motion keeps it still.
 export default function RotatingWord({ words }: { words: string[] }) {
   const [index, setIndex] = useState(0);
 
@@ -16,27 +17,21 @@ export default function RotatingWord({ words }: { words: string[] }) {
   }, [words.length]);
 
   return (
-    // Clipped above and below only, so long words and the italic overhang are never cut at the side.
-    <span className="relative block [clip-path:inset(-6px_-100vw_-14px_-40px)]">
+    <span className="inline-grid justify-items-start">
       <span className="sr-only">{words[0]}</span>
-      {/* Keeps the line height while the words are absolutely positioned. */}
-      <span aria-hidden="true" className="invisible">
-        {words[0]}
-      </span>
       {words.map((word, i) => {
-        const offset = (i - index + words.length) % words.length;
-        // 0 = showing, last = just left (above), others wait below.
-        const state = offset === 0 ? "in" : offset === words.length - 1 ? "out" : "wait";
+        const active = i === index;
+        const leaving = i === (index - 1 + words.length) % words.length;
         return (
           <span
             key={word}
             aria-hidden="true"
-            className={`absolute left-0 top-0 whitespace-nowrap ${
-              state === "in"
-                ? "translate-y-0 opacity-100 transition-[transform,opacity] duration-[800ms] ease-[cubic-bezier(0.34,1.25,0.64,1)]"
-                : state === "out"
-                  ? "-translate-y-[45%] opacity-0 transition-[transform,opacity] duration-[500ms] ease-in"
-                  : "translate-y-[70%] opacity-0"
+            className={`whitespace-nowrap [grid-area:1/1] ${
+              active
+                ? "translate-y-0 opacity-100 transition-[opacity,transform] delay-[280ms] duration-[600ms] ease-[cubic-bezier(0.2,0.7,0.2,1)]"
+                : leaving
+                  ? "-translate-y-[0.25em] opacity-0 transition-[opacity,transform] duration-[280ms] ease-in"
+                  : "translate-y-[0.25em] opacity-0"
             }`}
           >
             {word}
