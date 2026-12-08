@@ -133,13 +133,41 @@ export const hats = {
     "worked with *APIs* to deploy solutions for *enterprise* clients.",
   ],
   label: "The multiple hats I wear",
-  // Each spread is two notebook pages. Images are still to come from Ira.
+  // Each spread is two notebook pages. The arrows flip between spreads; for now the Neha stories
+  // change on the left and the API workflow stays on the right.
   spreads: [
     [
-      { title: "Neha’s Weekly Short Stories", image: null as string | null },
-      { title: "API Workflows for Quick Commerce Ecosystem", image: null as string | null },
+      {
+        title: "Neha’s Weekly Short Stories",
+        image: "/home/hats/neha-empty-classroom.webp" as string | null,
+        alt: "Last Week with Neha: The Empty Classroom, a short story about a teaching job platform",
+      },
+      {
+        title: "API Workflows for Quick Commerce Ecosystem",
+        image: "/home/hats/api-workflow.webp" as string | null,
+        alt: "Flowchart of voice agent calls for a quick-commerce trucking workflow",
+        photo: { src: "/home/hats/blowhorn-truck.webp", alt: "A delivery truck with its lock and seal" },
+      },
     ],
-  ],
+    [
+      {
+        title: "Neha’s Weekly Short Stories",
+        image: "/home/hats/neha-other-half.webp" as string | null,
+        alt: "Last Week with Neha: The Other Half of Business, a short story about distributors",
+      },
+      {
+        title: "API Workflows for Quick Commerce Ecosystem",
+        image: "/home/hats/api-workflow.webp" as string | null,
+        alt: "Flowchart of voice agent calls for a quick-commerce trucking workflow",
+        photo: { src: "/home/hats/blowhorn-truck.webp", alt: "A delivery truck with its lock and seal" },
+      },
+    ],
+  ] as {
+    title: string;
+    image: string | null;
+    alt: string;
+    photo?: { src: string; alt: string };
+  }[][],
 };
 
 export type Polaroid = {
