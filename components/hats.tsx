@@ -172,9 +172,21 @@ export default function Hats() {
 
           {/* Spread content. */}
           <div className={`transition-opacity duration-200 ${turning ? "opacity-0" : "opacity-100"}`}>
-            <Sheet image={null} alt="" className="bg-[#f7f7f7] !shadow-[0_2px_3px_rgba(0,0,0,0.22)]" style={{ left: 114, top: 80.75, transform: "rotate(-2.5deg)" }} />
-            <Sheet image={left.image} alt={left.alt} className="bg-paper" style={{ left: 124, top: 65 }} />
-            <Sheet image={right.image} alt={right.alt} className="bg-paper" style={{ left: 534, top: 75, transform: "rotate(1.4deg)" }} />
+            {left.backSheet && (
+              <Sheet image={null} alt="" className="bg-[#f7f7f7] !shadow-[0_2px_3px_rgba(0,0,0,0.22)]" style={{ left: 114, top: 80.75, transform: "rotate(-2.5deg)" }} />
+            )}
+            {left.placed ? (
+              // Straight exports with their own shadow, 313 × 384.
+              <Image src={left.image} alt={left.alt} width={626} height={768} sizes="313px" className="absolute left-[120.9px] top-[61px] h-[384px] w-[313px] max-w-none" />
+            ) : (
+              <Sheet image={left.image} alt={left.alt} className="bg-paper" style={{ left: 124, top: 65 }} />
+            )}
+            {right.placed ? (
+              // Tilted exports with their own shadow, 331 × 398.5.
+              <Image src={right.image} alt={right.alt} width={662} height={797} sizes="331px" className="absolute left-[527.2px] top-[62.6px] h-[398.5px] w-[331px] max-w-none" />
+            ) : (
+              <Sheet image={right.image} alt={right.alt} className="bg-paper" style={{ left: 534, top: 75, transform: "rotate(1.4deg)" }} />
+            )}
             {right.photo && (
               <Image
                 src={right.photo.src}

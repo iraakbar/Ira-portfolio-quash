@@ -133,39 +133,72 @@ export const hats = {
     "worked with *APIs* to deploy solutions for *enterprise* clients.",
   ],
   label: "The multiple hats I wear",
-  // Each spread is two notebook pages. The arrows flip between spreads; for now the Neha stories
-  // change on the left and the API workflow stays on the right.
+  // Each spread is two notebook pages; the arrows flip between spreads. The first spread uses
+  // sheets (story over a blank back sheet, flowchart with a photo); the rest are exports placed
+  // as-is from Ira's reference.
   spreads: [
     [
       {
         title: "Neha’s Weekly Short Stories",
-        image: "/home/hats/neha-empty-classroom.webp" as string | null,
+        image: "/home/hats/neha-empty-classroom.webp",
         alt: "Last Week with Neha: The Empty Classroom, a short story about a teaching job platform",
+        backSheet: true,
       },
       {
         title: "API Workflows for Quick Commerce Ecosystem",
-        image: "/home/hats/api-workflow.webp" as string | null,
+        image: "/home/hats/api-workflow.webp",
         alt: "Flowchart of voice agent calls for a quick-commerce trucking workflow",
         photo: { src: "/home/hats/blowhorn-truck.webp", alt: "A delivery truck with its lock and seal" },
       },
     ],
     [
       {
-        title: "Neha’s Weekly Short Stories",
-        image: "/home/hats/neha-other-half.webp" as string | null,
-        alt: "Last Week with Neha: The Other Half of Business, a short story about distributors",
+        title: "Demo Videos for Users",
+        image: "/home/hats/demo-videos.webp",
+        alt: "Hunar Voice tutorials playlist on YouTube",
+        placed: true,
       },
       {
-        title: "API Workflows for Quick Commerce Ecosystem",
-        image: "/home/hats/api-workflow.webp" as string | null,
-        alt: "Flowchart of voice agent calls for a quick-commerce trucking workflow",
-        photo: { src: "/home/hats/blowhorn-truck.webp", alt: "A delivery truck with its lock and seal" },
+        title: "Release Comms",
+        image: "/home/hats/release-comms.webp",
+        alt: "On the Plate release email: Manage your team directly from dashboard",
+        placed: true,
+      },
+    ],
+    [
+      {
+        title: "Marketing Videos",
+        image: "/home/hats/marketing-videos.webp",
+        alt: "Hunar.AI LinkedIn video of Ira talking about conversations revealing signals",
+        placed: true,
+      },
+      {
+        title: "Sales Demos",
+        image: "/home/hats/sales-demos.webp",
+        alt: "A sales demo call with a shared spreadsheet",
+        placed: true,
+      },
+    ],
+    [
+      {
+        title: "Sales Pitches",
+        image: "/home/hats/sales-pitches.webp",
+        alt: "Sales pitch slide: Frontline workforce is business critical, with news clippings",
+        placed: true,
+      },
+      {
+        title: "Fundraise Narratives",
+        image: "/home/hats/fundraise-narratives.webp",
+        alt: "Fundraise slide charting growth in training and L&D budgets",
+        placed: true,
       },
     ],
   ] as {
     title: string;
-    image: string | null;
+    image: string;
     alt: string;
+    backSheet?: boolean;
+    placed?: boolean;
     photo?: { src: string; alt: string };
   }[][],
 };
