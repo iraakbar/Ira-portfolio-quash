@@ -235,7 +235,7 @@ export const polaroids: Polaroid[] = [
   {
     image: "/home/polaroids/karaoke.webp",
     alt: "At my favourite karaoke bar: Ira singing",
-    href: links.youtube,
+    href: "https://www.instagram.com/so_iratated/",
     left: 70,
     top: 127.5,
     rotate: -5.29,
@@ -251,8 +251,8 @@ export const polaroids: Polaroid[] = [
   {
     image: "/home/polaroids/pizza.webp",
     alt: "Hosting my 148th party: homemade pizzas on the table",
-    // No link yet; opens the photo.
-    href: "/home/polaroids/pizza.webp",
+    // Chef Ranveer Brar's YouTube channel.
+    href: "https://www.youtube.com/@ranveerbrar",
     left: 936.7,
     top: 37,
     rotate: 4.77,

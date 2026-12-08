@@ -25,7 +25,7 @@ export default function OutOfOffice() {
   }, []);
 
   return (
-    <section aria-labelledby="ooo-heading" className="relative pt-20 lg:pt-0">
+    <section id="out-of-office" aria-labelledby="ooo-heading" className="relative pt-20 lg:pt-0">
       {/* On screens wider than the frame the grid band carries on to the edges. */}
       <div
         aria-hidden="true"

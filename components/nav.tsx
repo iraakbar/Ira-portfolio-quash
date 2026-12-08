@@ -7,9 +7,9 @@ import { links } from "@/content/site";
 
 const items = [
   { label: "Home", href: "/" },
-  // All Work and Explorations get their own pages later; placeholders for now.
+  // All Work and Explorations get their own pages later; for now they jump to homepage sections.
   { label: "All Work", href: "/#work" },
-  { label: "Explorations", href: "/coming-soon" },
+  { label: "Explorations", href: "/#out-of-office" },
 ];
 
 // Sticky header: hides while scrolling down, comes back on any scroll up.
