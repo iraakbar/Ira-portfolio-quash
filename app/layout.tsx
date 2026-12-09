@@ -63,7 +63,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${serif.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        {/* One scale for the whole layout, set before the first paint so nothing jumps on load:
+            --s scales the 1280px desktop frame to the window (0.8–1.5), --m the 393px phone frame
+            (up to 560px wide), --vh is the window height for fitting pinned sections. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var d=document.documentElement;function f(){var w=d.clientWidth,h=window.innerHeight;d.style.setProperty("--s",String(Math.min(Math.max(w,1024)/1280,1.5)));d.style.setProperty("--m",String(Math.min(w,560)/393));d.style.setProperty("--vh",String(h))}f();addEventListener("resize",f)})();`,
+          }}
+        />
+      </head>
       <body className="font-sans">
         <script
           type="application/ld+json"

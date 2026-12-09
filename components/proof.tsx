@@ -54,8 +54,12 @@ function Card({ item, slot }: { item: CardQuote; slot: (typeof slots)[number] })
 // and comes to the front on hover.
 export default function Proof() {
   return (
-    <section aria-label="What people say about me" className="grid-band overflow-hidden">
-      <div className="relative mx-auto max-w-[1280px] px-4 py-16 lg:h-[520px] lg:p-0">
+    <section
+      aria-label="What people say about me"
+      className="grid-band d-stage overflow-hidden"
+      style={{ "--h": 520 } as React.CSSProperties}
+    >
+      <div className="d-frame">
         <p className="text-[20px] leading-[20px] tracking-[-0.04em] text-zinc-900 lg:absolute lg:left-[98px] lg:top-[145px]">
           {proof.lead}
         </p>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import RotatingWord from "@/components/rotating-word";
 import {
   cardQuotes,
@@ -20,9 +20,11 @@ import {
 // and positions, then scaled to the screen's width (capped so tablets don't get giant type).
 // Grid bands sit outside the scaled stage so they always run edge to edge.
 const FRAME_W = 393;
-const MAX_W = 560;
 
-const ScaleContext = createContext(1);
+// --m (the phone scale) is set before the first paint in app/layout.tsx, so sections draw at the
+// right size straight away instead of jumping once the page has loaded.
+const M = "var(--m, 1)";
+const px = (n: number) => `calc(${n}px * ${M})`;
 
 function Stage({
   height,
@@ -39,56 +41,39 @@ function Stage({
   labelledBy?: string;
   id?: string;
 }) {
-  const ref = useRef<HTMLElement>(null);
-  const [scale, setScale] = useState(1);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const fit = () => setScale(Math.min(el.clientWidth, MAX_W) / FRAME_W);
-    fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <ScaleContext.Provider value={scale}>
-      <section
-        ref={ref}
-        id={id}
-        aria-label={label}
-        aria-labelledby={labelledBy}
-        className="relative overflow-hidden lg:hidden"
-        style={{ height: height * scale }}
+    <section
+      id={id}
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      className="relative overflow-hidden lg:hidden"
+      style={{ height: px(height) }}
+    >
+      {bands}
+      <div
+        className="absolute left-1/2 top-0 origin-top"
+        style={{ width: FRAME_W, height, transform: `translateX(-50%) scale(${M})` }}
       >
-        {bands}
-        <div
-          className="absolute left-1/2 top-0 origin-top"
-          style={{ width: FRAME_W, height, transform: `translateX(-50%) scale(${scale})` }}
-        >
-          {children}
-        </div>
-      </section>
-    </ScaleContext.Provider>
+        {children}
+      </div>
+    </section>
   );
 }
 
 // Full-width grid band. top/height and the squares are in frame px; firstLine is the x of a
 // vertical line in the frame, so the grid lines up with the design.
 function Band({ top, height, cell, firstLine, light }: { top: number; height: number; cell: [number, number]; firstLine: number; light?: boolean }) {
-  const s = useContext(ScaleContext);
   const [w, h] = cell;
   return (
     <div
       aria-hidden="true"
       className={`${light ? "mobile-grid-light" : "mobile-grid"} absolute inset-x-0`}
       style={{
-        top: top * s,
-        height: height * s,
-        backgroundSize: `${w * s}px ${h * s}px`,
+        top: px(top),
+        height: px(height),
+        backgroundSize: `${px(w)} ${px(h)}`,
         // 50% of (band − tile) + this = the frame's left edge + firstLine.
-        backgroundPosition: `calc(50% - ${(FRAME_W / 2 - firstLine) * s - (w * s) / 2}px) 0`,
+        backgroundPosition: `calc(50% - ${px(FRAME_W / 2 - firstLine - w / 2)}) 0`,
       }}
     />
   );
@@ -298,28 +283,18 @@ function CardBody({ project, on }: { project: SelectedProject; on: boolean }) {
 
 export function MobileWork() {
   const outer = useRef<HTMLElement>(null);
-  const [scale, setScale] = useState(1);
+  const sticky = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const count = selectedWork.length;
-
-  // Where the pinned frame sits: centred in the viewport.
-  const pinTop = () => Math.max(12, (window.innerHeight - WORK_FRAME_H * scale) / 2);
-
-  useEffect(() => {
-    const el = outer.current;
-    if (!el) return;
-    const fit = () => setScale(Math.min(el.clientWidth, MAX_W) / FRAME_W);
-    fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const onScroll = () => {
       const el = outer.current;
-      if (!el || window.innerWidth >= 1024) return;
-      const passed = pinTop() - el.getBoundingClientRect().top;
+      const pin = sticky.current;
+      if (!el || !pin || window.innerWidth >= 1024) return;
+      // How far the page has scrolled past the point where the card pinned (read from the page,
+      // so it stays right while the phone's toolbar shows and hides).
+      const passed = pin.getBoundingClientRect().top - el.getBoundingClientRect().top;
       setActive(Math.min(count - 1, Math.max(0, Math.floor(passed / WORK_STEP))));
     };
     onScroll();
@@ -329,18 +304,20 @@ export function MobileWork() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  });
+  }, [count]);
 
   // Tapping a tab scrolls to that project's stretch.
   const goTo = (i: number) => {
     const el = outer.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - pinTop() + i * WORK_STEP + WORK_STEP / 2;
+    const pin = sticky.current;
+    if (!el || !pin) return;
+    const pinTop = parseFloat(getComputedStyle(pin).top);
+    const top = el.getBoundingClientRect().top + window.scrollY - pinTop + i * WORK_STEP + WORK_STEP / 2;
     window.scrollTo({ top, behavior: "smooth" });
   };
 
   const project = selectedWork[active];
-  const frameH = WORK_FRAME_H * scale;
+  const frameH = px(WORK_FRAME_H);
   const cardBodies = selectedWork.map((p, i) => <CardBody key={p.title} project={p} on={i === active} />);
 
   return (
@@ -349,12 +326,13 @@ export function MobileWork() {
       aria-labelledby="work-heading-m"
       className="relative lg:hidden"
       // 65px after the card + the Disha label's 29px = the 94px gap in Ira's final frame.
-      style={{ height: frameH + WORK_STEP * (count - 1) + WORK_END_HOLD, marginBottom: 65 * scale }}
+      style={{ height: `calc(${frameH} + ${WORK_STEP * (count - 1) + WORK_END_HOLD}px)`, marginBottom: px(65) }}
     >
-      <div className="sticky overflow-hidden" style={{ top: `max(12px, calc((100vh - ${frameH}px) / 2))`, height: frameH }}>
+      {/* Centred in the smallest viewport (toolbar showing), so it never shifts as the toolbar hides. */}
+      <div ref={sticky} className="sticky overflow-hidden" style={{ top: `max(12px, calc((100svh - ${frameH}) / 2))`, height: frameH }}>
         <div
           className="absolute left-1/2 top-0 origin-top"
-          style={{ width: FRAME_W, height: WORK_FRAME_H, transform: `translateX(-50%) scale(${scale})` }}
+          style={{ width: FRAME_W, height: WORK_FRAME_H, transform: `translateX(-50%) scale(${M})` }}
         >
           <h2 id="work-heading-m" className={`absolute inset-x-0 top-0 text-center ${label12}`}>
             Selected work

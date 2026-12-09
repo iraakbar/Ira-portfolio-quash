@@ -20,9 +20,9 @@ const PAGE_W = 456;
 // the top sheet lifts and fades away (like the polaroids and testimonials), the pages behind
 // each move up one place, and the stack gets thinner until only the last page is left.
 const SLOTS = [
-  { x: 0, y: 0, rotate: -2.6, shadow: "0 2px 8px rgba(0,0,0,0.14)" },
-  { x: 5.1, y: -18.6, rotate: -0.57, shadow: "0 1px 4px rgba(0,0,0,0.12)" },
-  { x: 12, y: -15, rotate: 0, shadow: "0 1px 4px rgba(0,0,0,0.12)" },
+  { x: 0, y: 0, rotate: -2.6 },
+  { x: 5.1, y: -18.6, rotate: -0.57 },
+  { x: 12, y: -15, rotate: 0 },
 ];
 
 function Page({ index, page }: { index: number; page: number }) {
@@ -37,8 +37,8 @@ function Page({ index, page }: { index: number; page: number }) {
   return (
     <div
       aria-hidden={index !== page || undefined}
-      className="absolute inset-0 origin-top-left bg-paper transition-[transform,opacity,box-shadow] duration-[600ms] ease-[cubic-bezier(0.2,0.7,0.2,1)]"
-      style={{ zIndex: disha.pages.length - index, transform, boxShadow: at.shadow, opacity: turned || hidden ? 0 : 1 }}
+      className="absolute inset-0 origin-top-left bg-paper shadow-[0_2px_8px_rgba(0,0,0,0.13)] transition-[transform,opacity] duration-[600ms] ease-[cubic-bezier(0.2,0.75,0.15,1)] [will-change:transform,opacity]"
+      style={{ zIndex: disha.pages.length - index, transform, opacity: turned || hidden ? 0 : 1 }}
     >
       {item.image && (
         <Image
@@ -47,6 +47,7 @@ function Page({ index, page }: { index: number; page: number }) {
           width={1024}
           height={1328 + (item.bleedTop ?? 0) * 2}
           sizes="512px"
+          loading="eager"
           className="absolute left-0 w-full max-w-none"
           style={{ top: -((item.bleedTop ?? 0) * PAGE_W) / 512 }}
         />
@@ -55,15 +56,22 @@ function Page({ index, page }: { index: number; page: number }) {
   );
 }
 
-// Where the pinned frame sits: centred in windows taller than the frame, and on shorter windows
-// pulled up so its bottom lines up with the window's. Matches the sticky top in the markup.
-const pinTop = () => {
-  const spare = window.innerHeight - FRAME;
-  return spare > 0 ? spare / 2 : spare;
-};
+// The pinned frame fits the window below the menu bar both ways (scaled with the page, never taller than the window)
+// and sits in the middle of it. All CSS, so the browser pins it without a jump.
+const PIN_STYLE = {
+  // Space under the menu bar (110px at the page scale), so the bar never covers the frame.
+  "--nav": "calc(110 * var(--s, 1))",
+  "--sp": `min(var(--s, 1), calc((var(--vh, ${FRAME + 110}) - var(--nav)) / ${FRAME}))`,
+  height: `calc(${FRAME}px * var(--sp) + ${STEP * 4 + END_HOLD}px)`,
+} as React.CSSProperties;
+const STICKY_STYLE = {
+  top: `calc(var(--nav) * 1px + ((var(--vh, ${FRAME + 110}) - var(--nav)) * 1px - ${FRAME}px * var(--sp)) / 2)`,
+  height: `calc(${FRAME}px * var(--sp))`,
+} as React.CSSProperties;
 
 export default function Disha() {
   const outer = useRef<HTMLDivElement>(null);
+  const sticky = useRef<HTMLDivElement>(null);
   // -1 = nothing highlighted yet.
   const [step, setStep] = useState(-1);
   const page = Math.min(Math.max(step, 0), disha.pages.length - 1);
@@ -71,8 +79,10 @@ export default function Disha() {
   useEffect(() => {
     const onScroll = () => {
       const el = outer.current;
-      if (!el || window.innerWidth < 1024) return;
-      const passed = pinTop() - el.getBoundingClientRect().top;
+      const pin = sticky.current;
+      if (!el || !pin || window.innerWidth < 1024) return;
+      // How far the page has scrolled past the point where the frame pinned.
+      const passed = pin.getBoundingClientRect().top - el.getBoundingClientRect().top;
       setStep(Math.min(disha.steps.length - 1, Math.max(-1, Math.floor(passed / STEP) - 1)));
     };
     onScroll();
@@ -84,11 +94,12 @@ export default function Disha() {
     };
   }, []);
 
-  // Active text is black and medium weight; the rest is faded. The question is active until the
-  // first scroll step.
+  // Active text is black and a touch heavier; the rest is faded. The extra weight is a hairline
+  // stroke rather than a font-weight change, so the text never reflows while it animates.
+  // The question is active until the first scroll step.
   const activeClass = (on: boolean) =>
-    `text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-900 transition-[opacity,font-weight] duration-300 ${
-      on ? "font-medium opacity-100" : "opacity-40"
+    `text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-900 transition-opacity duration-[400ms] ease-[cubic-bezier(0.2,0.75,0.15,1)] ${
+      on ? "opacity-100 [-webkit-text-stroke:0.4px_currentColor]" : "opacity-40"
     }`;
 
   const withRed = (line: string, on: boolean) =>
@@ -108,14 +119,20 @@ export default function Disha() {
       <div
         ref={outer}
         className="relative hidden lg:block"
-        style={{ height: FRAME + STEP * disha.steps.length + END_HOLD }}
+        style={PIN_STYLE}
       >
-        <div className="sticky top-[min(calc(100vh-886px),calc((100vh-886px)/2))] h-[886px] overflow-hidden">
+        <div ref={sticky} className="sticky overflow-hidden" style={STICKY_STYLE}>
           {/* Grid band (46.25 × 35.5 squares), edge to edge. It ends under the button, with the
               paper stack hanging over its bottom edge as in the design. */}
-          <div aria-hidden="true" className="disha-band absolute inset-x-0" style={{ top: 222, height: 744 - 222 }} />
-          {/* Drawn at full size (no scaling) so the type stays at its design sizes. */}
-          <div className="absolute left-1/2 top-0 h-[886px] w-[1280px] -translate-x-1/2">
+          <div
+            aria-hidden="true"
+            className="disha-band absolute inset-x-0"
+            style={{ "--k": "var(--sp)", top: "calc(222px * var(--sp))", height: "calc(522px * var(--sp))" } as React.CSSProperties}
+          />
+          <div
+            className="absolute left-1/2 top-0 h-[886px] w-[1280px] origin-top"
+            style={{ transform: "translateX(-50%) scale(var(--sp))" }}
+          >
             <p className="absolute inset-x-0 top-[86px] text-center text-[16px] font-medium uppercase leading-[16px] text-zinc-500">
               {disha.label}
             </p>
