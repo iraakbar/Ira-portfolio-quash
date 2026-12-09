@@ -4,23 +4,25 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { disha } from "@/content/home";
 
-// Pinned section from the Figma frame (1280 × 926). It starts with no paragraph highlighted; each of
+// Pinned section from Ira's updated frame (1280 × 886). It starts with no paragraph highlighted; each of
 // the 4 scroll steps highlights the next one and flips the paper stack to that step's page.
-const FRAME = 926;
+const FRAME = 886;
 const STEP = 420;
 const END_HOLD = 240;
 // Paragraph tops in the frame (the text column sits 18px higher than the Figma frame, per Ira).
 // Paragraph 3 is three lines, so paragraph 4 and the button sit one line lower than the frame.
-const STEP_TOPS = [303.5, 381.5, 486.5, 621.5];
+const STEP_TOPS = [298.8, 368.6, 465.2, 592.3];
+// The top page: 456 × 591 (the images' 1024 × 1328 shape), tilted 2.6°.
+const PAGE_W = 456;
 
 // The paper stack from the design: the top sheet, then two sheets peeking out behind it. Every
 // sheet is a real page, so the ones behind are the pages still to come. When the step moves on,
 // the top sheet lifts and fades away (like the polaroids and testimonials), the pages behind
 // each move up one place, and the stack gets thinner until only the last page is left.
 const SLOTS = [
-  { x: 0, y: 0, rotate: -3.87, shadow: "0 2px 8px rgba(0,0,0,0.14)" },
-  { x: 9.3, y: -24.8, rotate: -0.57, shadow: "0 1px 4px rgba(0,0,0,0.12)" },
-  { x: 26.1, y: -16.3, rotate: 0, shadow: "0 1px 4px rgba(0,0,0,0.12)" },
+  { x: 0, y: 0, rotate: -2.6, shadow: "0 2px 8px rgba(0,0,0,0.14)" },
+  { x: 5.1, y: -18.6, rotate: -0.57, shadow: "0 1px 4px rgba(0,0,0,0.12)" },
+  { x: 12, y: -15, rotate: 0, shadow: "0 1px 4px rgba(0,0,0,0.12)" },
 ];
 
 function Page({ index, page }: { index: number; page: number }) {
@@ -46,7 +48,7 @@ function Page({ index, page }: { index: number; page: number }) {
           height={1328 + (item.bleedTop ?? 0) * 2}
           sizes="512px"
           className="absolute left-0 w-full max-w-none"
-          style={{ top: -(item.bleedTop ?? 0) }}
+          style={{ top: -((item.bleedTop ?? 0) * PAGE_W) / 512 }}
         />
       )}
     </div>
@@ -101,34 +103,34 @@ export default function Disha() {
         className="relative hidden lg:block"
         style={{ height: FRAME + STEP * disha.steps.length + END_HOLD }}
       >
-        <div className="sticky top-[min(0px,calc(100vh-926px))] h-[926px] overflow-hidden">
+        <div className="sticky top-[min(0px,calc(100vh-886px))] h-[886px] overflow-hidden">
           {/* Grid band (46.25 × 35.5 squares), edge to edge. It ends under the button, with the
               paper stack hanging over its bottom edge as in the design. */}
-          <div aria-hidden="true" className="disha-band absolute inset-x-0" style={{ top: 211, height: 780 - 211 }} />
+          <div aria-hidden="true" className="disha-band absolute inset-x-0" style={{ top: 222, height: 744 - 222 }} />
           {/* Drawn at full size (no scaling) so the type stays at its design sizes. */}
-          <div className="absolute left-1/2 top-0 h-[926px] w-[1280px] -translate-x-1/2">
-            <p className="absolute inset-x-0 top-[50.4px] text-center text-[16px] font-medium uppercase leading-[16px] text-zinc-500">
+          <div className="absolute left-1/2 top-0 h-[886px] w-[1280px] -translate-x-1/2">
+            <p className="absolute inset-x-0 top-[86px] text-center text-[16px] font-medium uppercase leading-[16px] text-zinc-500">
               {disha.label}
             </p>
             <h2
               id="disha-heading"
-              className="absolute inset-x-0 top-[79.2px] text-center text-[28px] leading-[28px] tracking-[-0.04em] text-zinc-900"
+              className="absolute inset-x-0 top-[113.9px] text-center text-[28px] leading-[28px] tracking-[-0.04em] text-zinc-900"
             >
               {disha.title}
             </h2>
 
             {/* Paper stack. */}
-            <div className="absolute left-[93px] top-[200.6px] h-[663.8px] w-[512.1px]">
+            <div className="absolute left-[121.1px] top-[210.3px] h-[591px] w-[456px]">
               {disha.pages.map((_, i) => (
                 <Page key={i} index={i} page={page} />
               ))}
             </div>
 
-            <p className={`absolute left-[733.5px] top-[252.5px] ${activeClass(step === -1)}`}>
+            <p className={`absolute left-[692.5px] top-[256.1px] ${activeClass(step === -1)}`}>
               {disha.question}
             </p>
             {disha.steps.map((s, i) => (
-              <p key={i} className={`absolute left-[733.5px] ${activeClass(i === step)}`} style={{ top: STEP_TOPS[i] }}>
+              <p key={i} className={`absolute left-[692.5px] ${activeClass(i === step)}`} style={{ top: STEP_TOPS[i] }}>
                 {s.lines.map((line, j) => (
                   <span key={j} className="block whitespace-nowrap">
                     {withRed(line, i === step)}
@@ -136,7 +138,7 @@ export default function Disha() {
                 ))}
                 {s.aside && (
                   // Stays faded even when its paragraph is highlighted, as in the design.
-                  <span className={`mt-[11px] block pl-[3.5px] text-[14px] font-medium uppercase leading-[14px] tracking-[0.05em] ${i === step ? "opacity-40" : ""}`}>
+                  <span className={`mt-[10px] block pl-[3.5px] text-[16px] font-medium uppercase leading-[16px] ${i === step ? "opacity-40" : ""}`}>
                     {s.aside}
                   </span>
                 )}
@@ -146,7 +148,7 @@ export default function Disha() {
               href={disha.cta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="absolute left-[734px] top-[708px] flex h-[38px] items-center rounded-full bg-paper px-[18px] text-[16px] font-medium uppercase leading-none text-zinc-500 shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900"
+              className="absolute left-[693px] top-[663.3px] flex h-[38px] items-center rounded-full bg-paper px-[18px] text-[16px] font-medium uppercase leading-none text-zinc-500 shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900"
             >
               {disha.cta.label}
             </a>

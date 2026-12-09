@@ -88,14 +88,14 @@
     background-position: calc(50% - 587px) 0;
   }
 
-  /* Larger grid behind the Disha section (46.25 × 35.5), lined up with the 1280px frame. */
+  /* Grid behind the Disha section (39.1 × 32.6, from Ira's updated frame), lined up with the 1280px frame. */
   .disha-band {
     background-color: var(--zinc-100);
     background-image:
       linear-gradient(var(--zinc-200) 1px, transparent 1px),
       linear-gradient(90deg, var(--zinc-200) 1px, transparent 1px);
-    background-size: 46.25px 35.5px;
-    background-position: calc(50% - 640px) 0;
+    background-size: 39.1px 32.6px;
+    background-position: calc(50% - 584.25px) 0;
   }
 
   /* Grid paper notebook page. */
