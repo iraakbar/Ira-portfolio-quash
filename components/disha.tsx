@@ -55,6 +55,13 @@ function Page({ index, page }: { index: number; page: number }) {
   );
 }
 
+// Where the pinned frame sits: centred in windows taller than the frame, and on shorter windows
+// pulled up so its bottom lines up with the window's. Matches the sticky top in the markup.
+const pinTop = () => {
+  const spare = window.innerHeight - FRAME;
+  return spare > 0 ? spare / 2 : spare;
+};
+
 export default function Disha() {
   const outer = useRef<HTMLDivElement>(null);
   // -1 = nothing highlighted yet.
@@ -65,7 +72,7 @@ export default function Disha() {
     const onScroll = () => {
       const el = outer.current;
       if (!el || window.innerWidth < 1024) return;
-      const passed = -el.getBoundingClientRect().top;
+      const passed = pinTop() - el.getBoundingClientRect().top;
       setStep(Math.min(disha.steps.length - 1, Math.max(-1, Math.floor(passed / STEP) - 1)));
     };
     onScroll();
@@ -103,7 +110,7 @@ export default function Disha() {
         className="relative hidden lg:block"
         style={{ height: FRAME + STEP * disha.steps.length + END_HOLD }}
       >
-        <div className="sticky top-[min(0px,calc(100vh-886px))] h-[886px] overflow-hidden">
+        <div className="sticky top-[min(calc(100vh-886px),calc((100vh-886px)/2))] h-[886px] overflow-hidden">
           {/* Grid band (46.25 × 35.5 squares), edge to edge. It ends under the button, with the
               paper stack hanging over its bottom edge as in the design. */}
           <div aria-hidden="true" className="disha-band absolute inset-x-0" style={{ top: 222, height: 744 - 222 }} />

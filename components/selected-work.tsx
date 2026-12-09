@@ -130,6 +130,10 @@ function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => v
   );
 }
 
+// Where the pinned card sits: centred in windows taller than the frame (so big screens don't get
+// all their spare space below it), at the top otherwise. Matches the sticky top in the markup.
+const pinTop = () => Math.max(0, (window.innerHeight - FRAME) / 2);
+
 export default function SelectedWork() {
   const outer = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -138,7 +142,7 @@ export default function SelectedWork() {
     const onScroll = () => {
       const el = outer.current;
       if (!el || window.innerWidth < 1024) return;
-      const passed = -el.getBoundingClientRect().top;
+      const passed = pinTop() - el.getBoundingClientRect().top;
       setActive(Math.min(selectedWork.length - 1, Math.max(0, Math.floor(passed / STEP))));
     };
     onScroll();
@@ -153,7 +157,7 @@ export default function SelectedWork() {
   const select = (i: number) => {
     const el = outer.current;
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
+    const top = el.getBoundingClientRect().top + window.scrollY - pinTop();
     window.scrollTo({ top: top + i * STEP + 1, behavior: "smooth" });
   };
 
@@ -165,7 +169,7 @@ export default function SelectedWork() {
         className="relative hidden lg:block"
         style={{ height: FRAME + STEP * (selectedWork.length - 1) + END_HOLD }}
       >
-        <div className="sticky top-0 mx-auto h-[800px] max-w-[1280px]">
+        <div className="sticky top-[max(0px,calc((100vh-800px)/2))] mx-auto h-[800px] max-w-[1280px]">
           <h2
             id="work-heading"
             className="absolute left-[66px] top-[93.4px] text-[16px] font-medium uppercase leading-[16px] text-zinc-500"
