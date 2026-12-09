@@ -409,12 +409,9 @@ export function MobileWork() {
 
 /* ------------------------------------------------------------------------------- Disha */
 
-// Two big pages on the right, bleeding off the edge (from Ira's updated mobile frame), rotated
-// about their top-left corners; the How Might We page lies on top.
-const DISHA_PAGES = [
-  { page: 0, left: 220.8, top: 73.7, width: 185, rotate: -8.5 },
-  { page: 1, left: 236.4, top: 245.3, width: 200, rotate: 5 },
-];
+// Ira's own export of the two pages (North Star and How Might We, tilted and cropped as she drew
+// them), 185 × 442.5 at 2x, placed where her final mobile frame has it; it runs off the right edge.
+const DISHA_PAGES_IMAGE = { src: "/home/disha/mobile-pages.webp", left: 208.5, top: 67.5, width: 185, height: 442.5 };
 
 export function MobileDisha() {
   return (
@@ -432,26 +429,15 @@ export function MobileDisha() {
         <br />
         from idea to market.
       </h2>
-      {DISHA_PAGES.map((f, i) => {
-        const item = disha.pages[f.page];
-        if (!item.image) return null;
-        return (
-          <div
-            key={f.page}
-            className="absolute origin-top-left bg-paper shadow-[0_1px_6px_rgba(0,0,0,0.14)]"
-            style={{
-              left: f.left,
-              top: f.top,
-              width: f.width,
-              height: (f.width * 1328) / 1024,
-              transform: `rotate(${f.rotate}deg)`,
-              zIndex: i + 1,
-            }}
-          >
-            <Image src={item.image} alt={item.alt} fill sizes="210px" className="object-cover" />
-          </div>
-        );
-      })}
+      <Image
+        src={DISHA_PAGES_IMAGE.src}
+        alt="Two pages from Disha's notebook: the North Star flow and the How Might We sticky notes"
+        width={370}
+        height={885}
+        sizes="185px"
+        className="absolute max-w-none"
+        style={{ left: DISHA_PAGES_IMAGE.left, top: DISHA_PAGES_IMAGE.top, width: DISHA_PAGES_IMAGE.width, height: DISHA_PAGES_IMAGE.height }}
+      />
       <div className="absolute left-[33px] top-[169px] space-y-[15px] text-[13px] leading-[18px] tracking-[-0.04em] text-zinc-900">
         {disha.mobileParagraphs.map((lines, i) => (
           <p key={i}>
@@ -491,18 +477,9 @@ function TabArrow({ dir }: { dir: "left" | "right" }) {
 }
 
 export function MobileHats() {
-  // Opens on the first page, Product Comms & Content, as in the final frame.
+  // Opens on the first page, Product Comms & Content, as on the website.
   const [index, setIndex] = useState(0);
-  const [turning, setTurning] = useState(false);
-  const page = hatPages[index];
-
-  const flip = (delta: number) => {
-    setTurning(true);
-    window.setTimeout(() => {
-      setIndex((i) => (i + delta + hatPages.length) % hatPages.length);
-      setTurning(false);
-    }, 180);
-  };
+  const flip = (delta: number) => setIndex((i) => (i + delta + hatPages.length) % hatPages.length);
 
   return (
     <Stage height={709} labelledBy="hats-heading-m">
@@ -526,28 +503,37 @@ export function MobileHats() {
         {Array.from({ length: 8 }, (_, i) => (
           <span key={i} aria-hidden="true" className="absolute left-[-18px] z-10 h-[6px] w-[33px] rounded-full bg-spiral" style={{ top: 75 + i * 62 }} />
         ))}
-        <div className={`absolute inset-0 z-10 transition-opacity duration-200 ${turning ? "opacity-0" : "opacity-100"}`}>
+        {/* All four collages are loaded up front and cross-fade, so a tap never waits on an image. */}
+        {hatPages.map((p, i) => (
           <Image
-            src={page.image}
-            alt={page.alt}
-            width={Math.round(page.box.width * 2)}
-            height={Math.round(page.box.height * 2)}
+            key={p.image}
+            src={p.image}
+            alt={i === index ? p.alt : ""}
+            aria-hidden={i !== index || undefined}
+            width={Math.round(p.box.width * 2)}
+            height={Math.round(p.box.height * 2)}
             sizes="270px"
-            className="absolute max-w-none"
-            style={{ left: page.box.left - page.pageLeft, top: page.box.top, width: page.box.width, height: page.box.height }}
+            loading="eager"
+            className={`absolute z-10 max-w-none transition-opacity duration-300 ease-out [backface-visibility:hidden] [will-change:opacity] ${
+              i === index ? "opacity-100" : "opacity-0"
+            }`}
+            style={{ left: p.box.left - p.pageLeft, top: p.box.top, width: p.box.width, height: p.box.height }}
           />
-
-        </div>
+        ))}
       </div>
 
-      {/* Caption at the final frame's spot and size (13.9px, centred at x 164.75). */}
-      <p
-        className={`absolute left-[14.75px] top-[551.8px] z-10 w-[300px] whitespace-pre-line text-center text-[13.9px] leading-[19px] tracking-[-0.04em] text-zinc-600 transition-opacity duration-200 ${
-          turning ? "opacity-0" : "opacity-100"
-        }`}
-      >
-        {page.title}
-      </p>
+      {/* Captions at the final frame's spot and size (13.9px, centred at x 164.75), cross-fading. */}
+      {hatPages.map((p, i) => (
+        <p
+          key={p.title}
+          aria-hidden={i !== index || undefined}
+          className={`absolute left-[14.75px] top-[551.8px] z-10 w-[300px] whitespace-pre-line text-center text-[13.9px] leading-[19px] tracking-[-0.04em] text-zinc-600 transition-opacity duration-300 ease-out ${
+            i === index ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {p.title}
+        </p>
+      ))}
       {/* Sticky-note tabs, tucked between the cover and the page. */}
       <button
         type="button"
