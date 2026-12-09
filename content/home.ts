@@ -71,7 +71,7 @@ export const selectedWork: SelectedProject[] = [
   {
     meta: ["Voice AI / B2B", "Lead Designer", "2026"],
     title: "Hunar Voice AI",
-    description: "A self-serve voice AI platform used by 200+ users, as monthly calls grew from 3.1M to 11M.",
+    description: "A self-serve voice AI platform used by 1000+ Companies, as monthly calls grew from 3.1M to 11M.",
     linkLabel: "View Platform",
     href: "https://hunar.ai/sign-up",
     external: true,
