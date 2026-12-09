@@ -112,7 +112,7 @@ function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => v
             type="button"
             role="tab"
             aria-selected={on}
-            aria-label={project.title.replace("\\n", " ")}
+            aria-label={project.title.replace("\n", " ")}
             onClick={() => onSelect(i)}
             className="group absolute top-0 h-[40px] w-[100px] [filter:drop-shadow(0_0_5px_rgba(0,0,0,0.13))]"
             style={{ left: i * TAB_PITCH, zIndex: count - Math.abs(i - active) }}

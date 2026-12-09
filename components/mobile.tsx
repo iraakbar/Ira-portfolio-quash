@@ -226,11 +226,16 @@ export function MobileProof() {
   );
 }
 
-/* ------------------------------------------------------ Selected work (frame y 820–3340) */
+/* ------------------------------------------------------------------ Selected work */
 
-const CARD_TOP = 51; // first card's top edge in the stage
-const CARD_PITCH = 494;
-const TAB_PATH = "M0 32 L22.5 3.2 Q25 0 29 0 H83 Q87 0 88 3.6 L100 32 V40 H0 Z";
+// One folder card pinned on screen; scrolling moves through the projects and the side tabs
+// follow, as in Ira's updated mobile frame. Frame px: label at the top, card 325.5 × 500 below.
+const WORK_FRAME_H = 540;
+const WORK_CARD = { left: 28, top: 40, width: 325.5, height: 500 };
+const WORK_STEP = 420; // scroll px per project
+const WORK_END_HOLD = 200;
+// Side tabs: wedges on the card's right edge, every 49px from 20.9px down.
+const SIDE_TAB = { top: 20.9, pitch: 49, width: 23.5, height: 67.3, slant: 17.9 };
 
 const IMAGE_SIZES: Record<string, [number, number]> = {
   "/home/work/hunar-voice.webp": [1348, 1090],
@@ -240,63 +245,147 @@ const IMAGE_SIZES: Record<string, [number, number]> = {
   "/home/work/apperture.webp": [1416, 1170],
 };
 
-function WorkCard({ project, top }: { project: SelectedProject; top: number }) {
+function CardBody({ project, on }: { project: SelectedProject; on: boolean }) {
   const [w, h] = IMAGE_SIZES[project.image] ?? [1000, 800];
   const img = project.mobileImage;
   return (
-    <div className="absolute left-[24px] w-[345px]" style={{ top }}>
-      {/* Folder tab (the desktop tab at half size), tucked behind the card's top edge. */}
-      <svg aria-hidden="true" width="50.5" height="20.2" viewBox="0 0 100 40" className="absolute left-[270.5px] top-[-18.5px]">
-        <path d={TAB_PATH} className="fill-red" />
-      </svg>
-      <a
-        href={project.href}
-        target={project.external ? "_blank" : undefined}
-        rel={project.external ? "noopener noreferrer" : undefined}
-        aria-label={`${project.title.replace("\n", " ")}: ${project.linkLabel}`}
-        className="mobile-card-dots relative block h-[455px] overflow-hidden rounded-[12px] border-t-[3px] border-red bg-paper shadow-[0_0_10px_rgba(0,0,0,0.1)]"
-      >
-        <p className={`absolute left-[22px] top-[35px] flex items-center gap-[9px] whitespace-nowrap ${label12}`}>
-          {project.meta.map((part, i) => (
-            <span key={part} className="flex items-center gap-[9px]">
-              {i > 0 && <span aria-hidden="true" className="h-[6px] w-[6px] rounded-full bg-zinc-500" />}
-              {part}
-            </span>
-          ))}
-        </p>
-        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" className="absolute left-[302px] top-[36px] text-zinc-600">
-          <path d="M1 13 13 1M3.5 1H13v9.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-        <div className="absolute left-[22px] right-[22px] top-[77px]">
-          <h3 className="whitespace-pre-line font-serif text-[30px] italic leading-[41px] tracking-[-0.04em] text-zinc-900">
-            {project.title}
-          </h3>
-          <p className="text-[14px] leading-[19px] tracking-[-0.04em] text-zinc-600">{project.description}</p>
-        </div>
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          width={w}
-          height={h}
-          sizes="360px"
-          className="absolute max-w-none"
-          style={{ left: img.left, top: img.top - 3, width: img.width, height: (img.width * h) / w }}
-        />
-      </a>
+    <div
+      aria-hidden={!on || undefined}
+      className={`absolute inset-0 transition-[opacity,transform] duration-[450ms] ease-out ${
+        on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[8px] opacity-0"
+      }`}
+    >
+      <p className={`absolute left-[22px] top-[38px] flex items-center gap-[9px] whitespace-nowrap ${label12}`}>
+        {project.meta.map((part, i) => (
+          <span key={part} className="flex items-center gap-[9px]">
+            {i > 0 && <span aria-hidden="true" className="h-[6px] w-[6px] rounded-full bg-zinc-500" />}
+            {part}
+          </span>
+        ))}
+      </p>
+      <div className="absolute left-[22px] right-[22px] top-[80px]">
+        <h3 className="whitespace-pre-line font-serif text-[30px] italic leading-[41px] tracking-[-0.04em] text-zinc-900">
+          {project.title}
+        </h3>
+        <p className="text-[14px] leading-[19px] tracking-[-0.04em] text-zinc-600">{project.description}</p>
+      </div>
+      {/* Screenshots sit 53px lower and 2px further right than in the first mobile frame. */}
+      <Image
+        src={project.image}
+        alt={project.imageAlt}
+        width={w}
+        height={h}
+        sizes="360px"
+        className="absolute max-w-none"
+        style={{ left: img.left + 2, top: img.top + 53, width: img.width, height: (img.width * h) / w }}
+      />
     </div>
   );
 }
 
 export function MobileWork() {
+  const outer = useRef<HTMLElement>(null);
+  const [scale, setScale] = useState(1);
+  const [active, setActive] = useState(0);
+  const count = selectedWork.length;
+
+  // Where the pinned frame sits: centred in the viewport.
+  const pinTop = () => Math.max(12, (window.innerHeight - WORK_FRAME_H * scale) / 2);
+
+  useEffect(() => {
+    const el = outer.current;
+    if (!el) return;
+    const fit = () => setScale(Math.min(el.clientWidth, MAX_W) / FRAME_W);
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const el = outer.current;
+      if (!el || window.innerWidth >= 1024) return;
+      const passed = pinTop() - el.getBoundingClientRect().top;
+      setActive(Math.min(count - 1, Math.max(0, Math.floor(passed / WORK_STEP))));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  });
+
+  // Tapping a tab scrolls to that project's stretch.
+  const goTo = (i: number) => {
+    const el = outer.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - pinTop() + i * WORK_STEP + WORK_STEP / 2;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+
+  const project = selectedWork[active];
+  const frameH = WORK_FRAME_H * scale;
+
   return (
-    <Stage height={2520} labelledBy="work-heading-m">
-      <h2 id="work-heading-m" className={`absolute left-[24px] top-[27px] ${label12}`}>
-        Selected work
-      </h2>
-      {selectedWork.map((project, i) => (
-        <WorkCard key={project.title} project={project} top={CARD_TOP + i * CARD_PITCH} />
-      ))}
-    </Stage>
+    <section
+      ref={outer}
+      aria-labelledby="work-heading-m"
+      className="relative lg:hidden"
+      style={{ height: frameH + WORK_STEP * (count - 1) + WORK_END_HOLD }}
+    >
+      <div className="sticky overflow-hidden" style={{ top: `max(12px, calc((100vh - ${frameH}px) / 2))`, height: frameH }}>
+        <div
+          className="absolute left-1/2 top-0 origin-top"
+          style={{ width: FRAME_W, height: WORK_FRAME_H, transform: `translateX(-50%) scale(${scale})` }}
+        >
+          <h2 id="work-heading-m" className={`absolute inset-x-0 top-0 text-center ${label12}`}>
+            Selected work
+          </h2>
+          <div className="absolute" style={WORK_CARD}>
+            {/* Side tabs, tucked behind the card's right edge; the active one is red and in front. */}
+            <div role="tablist" aria-label="Selected projects" className="absolute left-full top-0">
+              {selectedWork.map((p, i) => {
+                const on = i === active;
+                const { top, pitch, width, height, slant } = SIDE_TAB;
+                return (
+                  <button
+                    key={p.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    aria-label={p.title.replace("\n", " ")}
+                    onClick={() => goTo(i)}
+                    className="absolute left-[-2px] [filter:drop-shadow(0_0_4px_rgba(0,0,0,0.12))]"
+                    style={{ top: top + i * pitch, width: width + 2, height, zIndex: count - Math.abs(i - active) }}
+                  >
+                    <svg width={width + 2} height={height} viewBox={`0 0 ${width + 2} ${height}`} aria-hidden="true" className="block">
+                      <path
+                        d={`M0 0 L${width - 1} ${slant - 1} Q${width + 2} ${slant} ${width + 2} ${slant + 3} V${height - slant - 3} Q${width + 2} ${height - slant} ${width - 1} ${height - slant + 1} L0 ${height} Z`}
+                        className={`transition-colors duration-300 ${on ? "fill-red" : "fill-[#ffb3b3]"}`}
+                      />
+                    </svg>
+                  </button>
+                );
+              })}
+            </div>
+            <a
+              href={project.href}
+              target={project.external ? "_blank" : undefined}
+              rel={project.external ? "noopener noreferrer" : undefined}
+              aria-label={`${project.title.replace("\n", " ")}: ${project.linkLabel}`}
+              className="mobile-card-dots relative z-10 block h-full overflow-hidden rounded-[12px] border-r-[4.5px] border-red bg-paper shadow-[0_0_10px_rgba(0,0,0,0.1)]"
+            >
+              {selectedWork.map((p, i) => (
+                <CardBody key={p.title} project={p} on={i === active} />
+              ))}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

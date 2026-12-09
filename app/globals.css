@@ -128,7 +128,7 @@
   .mobile-card-dots {
     background-image: radial-gradient(1.5px 2px at center, var(--zinc-100) 100%, transparent 100%);
     background-size: 43px 45px;
-    background-position: -11.5px -24.5px;
+    background-position: -20px -21px;
   }
 
   .card-dots {
