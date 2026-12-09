@@ -390,57 +390,57 @@ export function MobileWork() {
   );
 }
 
-/* ------------------------------------------------------------ Disha (frame y 3340–3990) */
+/* ------------------------------------------------------------------------------- Disha */
 
-// Three pages fanned out: [page, left, top, width, rotate], rotated about the top-left corner.
-const FAN = [
-  { page: 2, left: 9.3, top: 135.5, width: 134, rotate: -6, z: 1 },
-  { page: 1, left: 251.4, top: 138.8, width: 131, rotate: 9, z: 1 },
-  { page: 0, left: 133.9, top: 114.9, width: 130, rotate: 4.25, z: 2 },
+// Two big pages on the right, bleeding off the edge (from Ira's updated mobile frame), rotated
+// about their top-left corners; the How Might We page lies on top.
+const DISHA_PAGES = [
+  { page: 0, left: 215.8, top: 60, width: 184, rotate: -10.5 },
+  { page: 1, left: 240.4, top: 226.3, width: 200, rotate: 5 },
 ];
 
 export function MobileDisha() {
   return (
     <Stage
-      height={650}
+      height={536.5}
       labelledBy="disha-heading-m"
-      bands={<Band top={215.5} height={394.5} cell={[23.07, 24.5]} firstLine={23} />}
+      bands={<Band top={119.5} height={377} cell={[22.1, 23.5]} firstLine={9.5} />}
     >
-      <p className={`absolute inset-x-0 top-[29px] text-center ${label12}`}>{disha.label}</p>
+      <p className={`absolute left-[27px] top-[29px] ${label12}`}>{disha.label}</p>
       <h2
         id="disha-heading-m"
-        className="absolute inset-x-0 top-[48px] text-center text-[16px] leading-[22px] tracking-[-0.04em] text-zinc-900"
+        className="absolute left-[27px] top-[46px] z-10 text-[16px] leading-[22px] tracking-[-0.04em] text-zinc-900"
       >
         My own little experiment in going
         <br />
         from idea to market.
       </h2>
-      {FAN.map((f) => {
+      {DISHA_PAGES.map((f, i) => {
         const item = disha.pages[f.page];
         if (!item.image) return null;
         return (
           <div
             key={f.page}
-            className="absolute origin-top-left bg-paper shadow-[0_1px_4px_rgba(0,0,0,0.14)]"
+            className="absolute origin-top-left bg-paper shadow-[0_1px_6px_rgba(0,0,0,0.14)]"
             style={{
               left: f.left,
               top: f.top,
               width: f.width,
               height: (f.width * 1328) / 1024,
               transform: `rotate(${f.rotate}deg)`,
-              zIndex: f.z,
+              zIndex: i + 1,
             }}
           >
-            <Image src={item.image} alt={item.alt} fill sizes="140px" className="object-cover" />
+            <Image src={item.image} alt={item.alt} fill sizes="210px" className="object-cover" />
           </div>
         );
       })}
-      <div className="absolute left-[55px] top-[344px] space-y-[12px] text-[14px] leading-[19px] tracking-[-0.04em] text-zinc-900">
-        {disha.steps.slice(0, 3).map((step, i) => (
+      <div className="absolute left-[33px] top-[164.5px] space-y-[15px] text-[14px] leading-[19px] tracking-[-0.04em] text-zinc-900">
+        {disha.mobileParagraphs.map((lines, i) => (
           <p key={i}>
-            {step.lines.map((line, j) => (
+            {lines.map((line, j) => (
               <span key={j} className="block whitespace-nowrap">
-                {line.replace(/\*/g, "")}
+                {line}
               </span>
             ))}
           </p>
@@ -450,7 +450,7 @@ export function MobileDisha() {
         href={disha.cta.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute left-[55px] top-[541px] flex h-[32px] w-[97px] items-center justify-center rounded-full bg-paper text-[12px] font-medium uppercase leading-none text-zinc-500 shadow-[0_8px_13px_-3px_rgba(255,122,80,0.95)]"
+        className="absolute left-[33px] top-[420px] flex h-[31px] w-[96px] items-center justify-center rounded-full bg-paper text-[12px] font-medium uppercase leading-none text-zinc-500 shadow-[0_8px_13px_-3px_rgba(255,122,80,0.95)]"
       >
         {disha.cta.label}
       </a>
