@@ -93,8 +93,8 @@ export const selectedWork: SelectedProject[] = [
     imageBox: { left: 556, top: 63, width: 570, height: 529 },
   },
   {
-    meta: ["E-commerce / B2B", "Jr Designer", "2022"],
-    title: "BLR Pulse App",
+    meta: ["Ecommerce / B2C", "Jr Designer", "2022"],
+    title: "BLR Pulse",
     description:
       "After COVID, unplanned purchases at Bengaluru Airport fell from 25% to 14%. We brought the airport’s offers to flyers’ phones.",
     linkLabel: "View Case Study",

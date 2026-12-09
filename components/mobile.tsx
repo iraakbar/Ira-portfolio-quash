@@ -110,7 +110,8 @@ function RedWords({ line }: { line: string }) {
   );
 }
 
-const label12 = "text-[12px] font-medium uppercase leading-[12px] text-zinc-500";
+// Single-line labels sit 2px lower in the line box than the browser puts them (checked against Ira's frame).
+const label12 = "translate-y-[2px] text-[12px] font-medium uppercase leading-[12px] text-zinc-500";
 
 /* ---------------------------------------------------------------- Hero (frame y 75–393.5) */
 
@@ -118,17 +119,17 @@ export function MobileHero() {
   return (
     <Stage height={318.5}>
       <h1>
-        <span className="absolute left-[26px] top-[77px] whitespace-nowrap text-[13px] leading-[13px] tracking-[-0.04em] text-zinc-900">
+        <span className="absolute left-[26px] top-[79.5px] whitespace-nowrap text-[13px] leading-[13px] tracking-[-0.04em] text-zinc-900">
           {hero.lead}
         </span>
         <span className="absolute left-[26px] top-[90.7px] font-serif text-[46px] italic leading-[46px] tracking-[-0.04em] text-zinc-900">
           <RotatingWord words={hero.words} />
         </span>
       </h1>
-      <p className="absolute left-[26px] top-[155.7px] whitespace-nowrap text-[13px] leading-[13px] tracking-[-0.04em] text-zinc-900">
+      <p className="absolute left-[26px] top-[157.7px] whitespace-nowrap text-[13px] leading-[13px] tracking-[-0.04em] text-zinc-900">
         {hero.sub}
       </p>
-      <p className="absolute left-[26px] top-[237px] text-[12px] leading-[12px] tracking-[-0.04em] text-zinc-600">
+      <p className="absolute left-[26px] top-[239px] text-[12px] leading-[12px] tracking-[-0.04em] text-zinc-600">
         {hero.previously}
       </p>
       <p className="absolute left-[26px] top-[258px] whitespace-nowrap text-[13px] leading-[18px] tracking-[-0.04em] text-zinc-900">
@@ -149,9 +150,9 @@ export function MobileHero() {
 // unrotated card, rotated about its centre.
 const CARD_SCALE = 0.569;
 const CARD_SLOTS = [
-  { left: 133.5, top: 200.1, rotate: 0 }, // front (Krishna)
-  { left: 38.4, top: 207.1, rotate: -5 }, // left (Himanshu)
-  { left: 199.5, top: 208.3, rotate: 4.6 }, // right (Ayush)
+  { left: 133.5, top: 210.1, rotate: 0 }, // front (Krishna)
+  { left: 38.4, top: 217.1, rotate: -5 }, // left (Himanshu)
+  { left: 199.5, top: 218.3, rotate: 4.6 }, // right (Ayush)
 ];
 
 function QuoteCard({ item, slot, z, onTap }: { item: CardQuote; slot: (typeof CARD_SLOTS)[number]; z: number; onTap: () => void }) {
@@ -205,18 +206,18 @@ export function MobileProof() {
   // Back cards keep their order (right above left); the tapped card comes to the front.
   const zFor = (i: number) => (i === front ? 3 : i === 2 ? 2 : 1);
   return (
-    <Stage height={443.5} label="What people say about me" bands={<Band top={0} height={272} cell={[16, 17]} firstLine={7} />}>
-      <p className="absolute inset-x-0 top-[43.5px] text-center text-[13px] leading-[13px] tracking-[-0.04em] text-zinc-900">
+    <Stage height={449.5} label="What people say about me" bands={<Band top={0} height={288} cell={[16, 18]} firstLine={7} />}>
+      <p className="absolute inset-x-0 top-[55.5px] text-center text-[13px] leading-[13px] tracking-[-0.04em] text-zinc-900">
         {proof.lead}
       </p>
-      <p className="absolute inset-x-0 top-[69.5px] text-center text-[16px] leading-[22px] tracking-[-0.04em] text-zinc-900">
+      <p className="absolute inset-x-0 top-[79.5px] text-center text-[16px] leading-[22px] tracking-[-0.04em] text-zinc-900">
         {proof.line1}
         <br />
         {proof.line2Before}
         <span className="text-red">{proof.line2Red}</span>
         {proof.line2After}
       </p>
-      <p className="absolute inset-x-0 top-[150.5px] text-center text-[12px] leading-[12px] tracking-[-0.04em] text-zinc-600">
+      <p className="absolute inset-x-0 top-[162.5px] text-center text-[12px] leading-[12px] tracking-[-0.04em] text-zinc-600">
         {proof.kind}
       </p>
       {cardQuotes.map((item, i) => (
@@ -230,8 +231,8 @@ export function MobileProof() {
 
 // One folder card pinned on screen; scrolling moves through the projects and the side tabs
 // follow, as in Ira's updated mobile frame. Frame px: label at the top, card 325.5 × 500 below.
-const WORK_FRAME_H = 540;
-const WORK_CARD = { left: 28, top: 40, width: 325.5, height: 500 };
+const WORK_FRAME_H = 538;
+const WORK_CARD = { left: 28, top: 38, width: 325.5, height: 500 };
 const WORK_STEP = 420; // scroll px per project
 const WORK_END_HOLD = 200;
 // Side tabs: wedges on the card's right edge, every 49px from 20.9px down.
@@ -239,13 +240,17 @@ const SIDE_TAB = { top: 20.9, pitch: 49, width: 23.5, height: 67.3, slant: 17.9 
 
 // The phone versions of the screenshots, exported from Ira's mobile frame (bezels and shadows
 // included) at 4x; sizes in px at 1x. Each sits on the card's bottom edge.
-const MOBILE_SHOTS: Record<string, { src: string; width: number; height: number }> = {
+const MOBILE_SHOTS: Record<string, { src: string; width: number; height: number; left?: number; top?: number }> = {
   "/home/work/hunar-voice.webp": { src: "/home/work/mobile/hunar-voice.webp", width: 332, height: 251.5 },
   "/home/work/kotak-neo.webp": { src: "/home/work/mobile/kotak-neo.webp", width: 289.5, height: 235.5 },
   "/home/work/jiva.webp": { src: "/home/work/mobile/jiva.webp", width: 332, height: 209 },
-  "/home/work/blr-pulse.webp": { src: "/home/work/mobile/blr-pulse.webp", width: 216, height: 234.5 },
+  "/home/work/blr-pulse.webp": { src: "/home/work/mobile/blr-pulse.webp", width: 216, height: 234.5, left: 43, top: 260 },
   "/home/work/apperture.webp": { src: "/home/work/mobile/apperture.webp", width: 323, height: 227 },
 };
+
+const hasCaseStudy = (project: SelectedProject) => project.linkLabel === "View Case Study";
+const CARD_CLASS =
+  "mobile-card-dots relative z-10 block h-full overflow-hidden rounded-[12px] border-r-[4.5px] border-red bg-paper shadow-[0_0_10px_rgba(0,0,0,0.1)]";
 
 function CardBody({ project, on }: { project: SelectedProject; on: boolean }) {
   const shot = MOBILE_SHOTS[project.image];
@@ -257,19 +262,24 @@ function CardBody({ project, on }: { project: SelectedProject; on: boolean }) {
         on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[8px] opacity-0"
       }`}
     >
-      <p className={`absolute left-[22px] top-[38px] flex items-center gap-[9px] whitespace-nowrap ${label12}`}>
+      <p className={`absolute left-[22px] top-[26px] flex items-center gap-[9px] whitespace-nowrap ${label12}`}>
         {project.meta.map((part, i) => (
           <span key={part} className="flex items-center gap-[9px]">
-            {i > 0 && <span aria-hidden="true" className="h-[6px] w-[6px] rounded-full bg-zinc-500" />}
+            {i > 0 && <span aria-hidden="true" className="h-[4px] w-[4px] rounded-full bg-zinc-500" />}
             {part}
           </span>
         ))}
       </p>
-      <div className="absolute left-[22px] right-[22px] top-[80px]">
-        <h3 className="whitespace-pre-line font-serif text-[30px] italic leading-[41px] tracking-[-0.04em] text-zinc-900">
+      <div className="absolute left-[22px] top-[70px] w-[256px]">
+        <h3 className="-translate-y-[2px] whitespace-pre-line font-serif text-[30px] italic leading-[41px] tracking-[-0.04em] text-zinc-900">
           {project.title}
         </h3>
         <p className="text-[14px] leading-[19px] tracking-[-0.04em] text-zinc-600">{project.description}</p>
+        {hasCaseStudy(project) && (
+          <p className="mt-[16px] text-[14px] leading-[19px] tracking-[-0.04em] text-zinc-900 underline decoration-1 underline-offset-[2px]">
+            {project.linkLabel}
+          </p>
+        )}
       </div>
       {shot && (
         <Image
@@ -279,7 +289,7 @@ function CardBody({ project, on }: { project: SelectedProject; on: boolean }) {
           height={Math.round(shot.height * 4)}
           sizes="340px"
           className="absolute max-w-none"
-          style={{ left: img.left, top: WORK_CARD.height - shot.height, width: shot.width, height: shot.height }}
+          style={{ left: shot.left ?? img.left, top: shot.top ?? WORK_CARD.height - shot.height, width: shot.width, height: shot.height }}
         />
       )}
     </div>
@@ -331,14 +341,15 @@ export function MobileWork() {
 
   const project = selectedWork[active];
   const frameH = WORK_FRAME_H * scale;
+  const cardBodies = selectedWork.map((p, i) => <CardBody key={p.title} project={p} on={i === active} />);
 
   return (
     <section
       ref={outer}
       aria-labelledby="work-heading-m"
       className="relative lg:hidden"
-      // 38px after the card + the Disha label's 29px = the 67px gap used between sections.
-      style={{ height: frameH + WORK_STEP * (count - 1) + WORK_END_HOLD, marginBottom: 38 * scale }}
+      // 65px after the card + the Disha label's 29px = the 94px gap in Ira's final frame.
+      style={{ height: frameH + WORK_STEP * (count - 1) + WORK_END_HOLD, marginBottom: 65 * scale }}
     >
       <div className="sticky overflow-hidden" style={{ top: `max(12px, calc((100vh - ${frameH}px) / 2))`, height: frameH }}>
         <div
@@ -375,17 +386,20 @@ export function MobileWork() {
                 );
               })}
             </div>
-            <a
-              href={project.href}
-              target={project.external ? "_blank" : undefined}
-              rel={project.external ? "noopener noreferrer" : undefined}
-              aria-label={`${project.title.replace("\n", " ")}: ${project.linkLabel}`}
-              className="mobile-card-dots relative z-10 block h-full overflow-hidden rounded-[12px] border-r-[4.5px] border-red bg-paper shadow-[0_0_10px_rgba(0,0,0,0.1)]"
-            >
-              {selectedWork.map((p, i) => (
-                <CardBody key={p.title} project={p} on={i === active} />
-              ))}
-            </a>
+            {/* Only the case-study projects link anywhere on phones; Hunar Voice and Kotak are plain cards. */}
+            {hasCaseStudy(project) ? (
+              <a
+                href={project.href}
+                target={project.external ? "_blank" : undefined}
+                rel={project.external ? "noopener noreferrer" : undefined}
+                aria-label={`${project.title.replace("\n", " ")}: ${project.linkLabel}`}
+                className={CARD_CLASS}
+              >
+                {cardBodies}
+              </a>
+            ) : (
+              <div className={CARD_CLASS}>{cardBodies}</div>
+            )}
           </div>
         </div>
       </div>
@@ -398,22 +412,21 @@ export function MobileWork() {
 // Two big pages on the right, bleeding off the edge (from Ira's updated mobile frame), rotated
 // about their top-left corners; the How Might We page lies on top.
 const DISHA_PAGES = [
-  // 8px lower and 4px right of the frame so the corner clears "going" on every phone.
-  { page: 0, left: 220.8, top: 81.2, width: 185, rotate: -8.5 },
-  { page: 1, left: 232.4, top: 236.8, width: 200, rotate: 5 },
+  { page: 0, left: 220.8, top: 73.7, width: 185, rotate: -8.5 },
+  { page: 1, left: 236.4, top: 245.3, width: 200, rotate: 5 },
 ];
 
 export function MobileDisha() {
   return (
     <Stage
-      height={507.5}
+      height={545}
       labelledBy="disha-heading-m"
-      bands={<Band top={130.5} height={337} cell={[22.1, 20.9]} firstLine={9.5} light />}
+      bands={<Band top={139.5} height={336} cell={[22, 21]} firstLine={10} light />}
     >
       <p className={`absolute left-[32px] top-[29px] ${label12}`}>{disha.label}</p>
       <h2
         id="disha-heading-m"
-        className="absolute left-[32px] top-[45.5px] z-10 text-[16px] leading-[22px] tracking-[-0.04em] text-zinc-900"
+        className="absolute left-[32px] top-[48px] z-10 text-[16px] leading-[22px] tracking-[-0.04em] text-zinc-900"
       >
         My own little experiment in going
         <br />
@@ -439,7 +452,7 @@ export function MobileDisha() {
           </div>
         );
       })}
-      <div className="absolute left-[33px] top-[160px] space-y-[15px] text-[13px] leading-[18px] tracking-[-0.04em] text-zinc-900">
+      <div className="absolute left-[33px] top-[169px] space-y-[15px] text-[13px] leading-[18px] tracking-[-0.04em] text-zinc-900">
         {disha.mobileParagraphs.map((lines, i) => (
           <p key={i}>
             {lines.map((line, j) => (
@@ -454,7 +467,7 @@ export function MobileDisha() {
         href={disha.cta.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute left-[32.8px] top-[384.8px] flex h-[31px] w-[97px] items-center justify-center rounded-full bg-paper text-[12px] font-medium uppercase leading-none text-zinc-500 shadow-[0_8px_13px_-3px_rgba(255,122,80,0.95)]"
+        className="absolute left-[32.8px] top-[393.8px] flex h-[31px] w-[97px] items-center justify-center rounded-full bg-paper text-[12px] font-medium uppercase leading-none text-zinc-500 shadow-[0_8px_13px_-3px_rgba(255,122,80,0.95)]"
       >
         {disha.cta.label}
       </a>
@@ -478,8 +491,8 @@ function TabArrow({ dir }: { dir: "left" | "right" }) {
 }
 
 export function MobileHats() {
-  // Opens on Product Marketing & Events, as in the frame.
-  const [index, setIndex] = useState(1);
+  // Opens on the first page, Product Comms & Content, as in the final frame.
+  const [index, setIndex] = useState(0);
   const [turning, setTurning] = useState(false);
   const page = hatPages[index];
 
@@ -492,7 +505,7 @@ export function MobileHats() {
   };
 
   return (
-    <Stage height={690} labelledBy="hats-heading-m">
+    <Stage height={709} labelledBy="hats-heading-m">
       <p className="absolute inset-x-0 top-[26px] text-center text-[14px] leading-[19px] tracking-[-0.04em] text-zinc-900">
         {hats.mobileLines.map((line, i) => (
           <span key={i} className="block whitespace-nowrap">
@@ -523,15 +536,18 @@ export function MobileHats() {
             className="absolute max-w-none"
             style={{ left: page.box.left - page.pageLeft, top: page.box.top, width: page.box.width, height: page.box.height }}
           />
-          <p
-            className="absolute flex h-[60px] w-[380px] flex-col justify-end whitespace-pre-line text-center text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600"
-            style={{ left: page.captionX - 190 - page.pageLeft, top: 471 }}
-          >
-            {page.title}
-          </p>
+
         </div>
       </div>
 
+      {/* Caption at the final frame's spot and size (13.9px, centred at x 164.75). */}
+      <p
+        className={`absolute left-[14.75px] top-[551.8px] z-10 w-[300px] whitespace-pre-line text-center text-[13.9px] leading-[19px] tracking-[-0.04em] text-zinc-600 transition-opacity duration-200 ${
+          turning ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        {page.title}
+      </p>
       {/* Sticky-note tabs, tucked between the cover and the page. */}
       <button
         type="button"
@@ -571,11 +587,11 @@ const POLAROID_SPOTS: Record<string, { left: number; top: number; rotate: number
 
 export function MobileOutOfOffice() {
   return (
-    <Stage height={745} labelledBy="ooo-heading-m">
+    <Stage height={813} labelledBy="ooo-heading-m">
       <h2 id="ooo-heading-m" className={`absolute inset-x-0 top-[13px] text-center ${label12}`}>
         {outOfOffice.label}
       </h2>
-      <p className="absolute inset-x-0 top-[33px] text-center text-[14px] leading-[14px] tracking-[-0.04em] text-zinc-900">
+      <p className="absolute inset-x-0 top-[35px] text-center text-[14px] leading-[14px] tracking-[-0.04em] text-zinc-900">
         {outOfOffice.title}
       </p>
       <ul>

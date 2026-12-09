@@ -40,7 +40,7 @@ export default function Nav() {
       <nav
         aria-label="Main"
         onFocus={() => setHidden(false)}
-        className="relative mx-auto flex h-[75px] max-w-[1280px] items-center justify-between px-[26px] lg:block lg:h-[110px] lg:px-0"
+        className="relative mx-auto flex h-[75px] max-w-[1280px] items-center justify-between px-[26px] pb-[4px] lg:block lg:h-[110px] lg:px-0 lg:pb-0"
       >
         <Link
           href="/"
