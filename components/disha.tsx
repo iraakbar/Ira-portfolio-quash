@@ -57,15 +57,12 @@ export default function Disha() {
   const outer = useRef<HTMLDivElement>(null);
   // -1 = nothing highlighted yet.
   const [step, setStep] = useState(-1);
-  // On screens shorter than the frame, the whole frame scales down so nothing is cut off.
-  const [fit, setFit] = useState(1);
   const page = Math.min(Math.max(step, 0), disha.pages.length - 1);
 
   useEffect(() => {
     const onScroll = () => {
       const el = outer.current;
       if (!el || window.innerWidth < 1024) return;
-      setFit(Math.min(1, window.innerHeight / FRAME));
       const passed = -el.getBoundingClientRect().top;
       setStep(Math.min(disha.steps.length - 1, Math.max(-1, Math.floor(passed / STEP) - 1)));
     };
@@ -102,16 +99,14 @@ export default function Disha() {
       <div
         ref={outer}
         className="relative hidden lg:block"
-        style={{ height: FRAME * fit + STEP * disha.steps.length + END_HOLD }}
+        style={{ height: FRAME + STEP * disha.steps.length + END_HOLD }}
       >
-        <div className="sticky top-0 overflow-hidden" style={{ height: FRAME * fit }}>
+        <div className="sticky top-[min(0px,calc(100vh-926px))] h-[926px] overflow-hidden">
           {/* Grid band (46.25 × 35.5 squares), edge to edge. It ends under the button, with the
               paper stack hanging over its bottom edge as in the design. */}
-          <div aria-hidden="true" className="disha-band absolute inset-x-0" style={{ top: 211 * fit, height: (780 - 211) * fit }} />
-          <div
-            className="absolute left-1/2 top-0 h-[926px] w-[1280px] origin-top"
-            style={{ transform: `translateX(-50%) scale(${fit})` }}
-          >
+          <div aria-hidden="true" className="disha-band absolute inset-x-0" style={{ top: 211, height: 780 - 211 }} />
+          {/* Drawn at full size (no scaling) so the type stays at its design sizes. */}
+          <div className="absolute left-1/2 top-0 h-[926px] w-[1280px] -translate-x-1/2">
             <p className="absolute inset-x-0 top-[50.4px] text-center text-[16px] font-medium uppercase leading-[16px] text-zinc-500">
               {disha.label}
             </p>
@@ -161,8 +156,8 @@ export default function Disha() {
 
       {/* Phones and tablets: everything in one column, all paragraphs shown. */}
       <div className="mx-auto max-w-[1280px] px-4 pt-20 lg:hidden">
-        <p className="text-center text-[14px] font-medium uppercase text-zinc-500">{disha.label}</p>
-        <p className="mt-3 text-center text-[22px] leading-[28px] tracking-[-0.04em] text-zinc-900 tab:text-[28px]">
+        <p className="text-center text-[16px] font-medium uppercase leading-[16px] text-zinc-500">{disha.label}</p>
+        <p className="mt-3 text-center text-[28px] leading-[34px] tracking-[-0.04em] text-zinc-900">
           {disha.title}
         </p>
         <div className="relative mx-auto mt-10 aspect-[512/664] max-w-[420px] -rotate-2 bg-paper shadow-[0_2px_8px_rgba(0,0,0,0.14)]">
@@ -170,7 +165,7 @@ export default function Disha() {
             <Image src={disha.pages[0].image} alt={disha.pages[0].alt} fill sizes="420px" className="object-cover" />
           )}
         </div>
-        <div className="mt-10 space-y-5 text-[18px] leading-[26px] tracking-[-0.03em] text-zinc-900">
+        <div className="mt-10 space-y-5 text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-900">
           <p className="font-medium">{disha.question}</p>
           {disha.steps.map((s, i) => (
             <p key={i} className="text-zinc-600">

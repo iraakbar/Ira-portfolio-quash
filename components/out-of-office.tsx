@@ -40,7 +40,7 @@ export default function OutOfOffice() {
           >
             {outOfOffice.label}
           </h2>
-          <p className="mt-4 text-[22px] leading-[28px] tracking-[-0.04em] text-zinc-900 tab:text-[28px] lg:absolute lg:left-[calc(50%-17.5px)] lg:top-[93.2px] lg:mt-0 lg:-translate-x-1/2 lg:whitespace-nowrap">
+          <p className="mt-4 text-[28px] leading-[34px] tracking-[-0.04em] text-zinc-900 lg:absolute lg:left-[calc(50%-17.5px)] lg:top-[93.2px] lg:mt-0 lg:-translate-x-1/2 lg:whitespace-nowrap">
             {outOfOffice.title}
           </p>
         </div>

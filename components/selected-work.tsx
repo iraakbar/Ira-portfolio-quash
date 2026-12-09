@@ -192,7 +192,7 @@ export default function SelectedWork() {
 
       {/* Phones and tablets: the projects stacked. */}
       <div className="mx-auto max-w-[1280px] px-4 pt-16 lg:hidden">
-        <p className="text-[14px] font-medium uppercase text-zinc-500">Selected Work</p>
+        <p className="text-[16px] font-medium uppercase leading-[16px] text-zinc-500">Selected Work</p>
         <div className="mt-6 space-y-8">
           {selectedWork.map((project) => (
             <article

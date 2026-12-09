@@ -69,7 +69,7 @@ export default function Hats() {
 
   return (
     <section aria-labelledby="hats-heading" className="relative mx-auto max-w-[1280px] px-4 pt-20 lg:h-[960px] lg:p-0">
-      <p className="text-center text-[22px] leading-[30px] tracking-[-0.04em] text-zinc-900 tab:text-[28px] tab:leading-[38px] lg:absolute lg:inset-x-0 lg:top-[51.2px]">
+      <p className="text-center text-[28px] leading-[38px] tracking-[-0.04em] text-zinc-900 lg:absolute lg:inset-x-0 lg:top-[51.2px]">
         {hats.leadIn}
         <br />
         {hats.body.map((line, i) => (
