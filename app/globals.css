@@ -124,6 +124,14 @@
       linear-gradient(90deg, var(--zinc-200) 1px, transparent 1px);
   }
 
+  /* Lighter grid for the Disha band on phones (zinc-50 with zinc-100 lines, from Ira's frame). */
+  .mobile-grid-light {
+    background-color: var(--zinc-50);
+    background-image:
+      linear-gradient(var(--zinc-100) 1px, transparent 1px),
+      linear-gradient(90deg, var(--zinc-100) 1px, transparent 1px);
+  }
+
   /* Work card dots on phones: 43 × 45 grid from Ira's mobile frame, as light as on desktop. */
   .mobile-card-dots {
     background-image: radial-gradient(1.5px 2px at center, var(--zinc-100) 100%, transparent 100%);

@@ -76,13 +76,13 @@ function Stage({
 
 // Full-width grid band. top/height and the squares are in frame px; firstLine is the x of a
 // vertical line in the frame, so the grid lines up with the design.
-function Band({ top, height, cell, firstLine }: { top: number; height: number; cell: [number, number]; firstLine: number }) {
+function Band({ top, height, cell, firstLine, light }: { top: number; height: number; cell: [number, number]; firstLine: number; light?: boolean }) {
   const s = useContext(ScaleContext);
   const [w, h] = cell;
   return (
     <div
       aria-hidden="true"
-      className="mobile-grid absolute inset-x-0"
+      className={`${light ? "mobile-grid-light" : "mobile-grid"} absolute inset-x-0`}
       style={{
         top: top * s,
         height: height * s,
@@ -237,16 +237,18 @@ const WORK_END_HOLD = 200;
 // Side tabs: wedges on the card's right edge, every 49px from 20.9px down.
 const SIDE_TAB = { top: 20.9, pitch: 49, width: 23.5, height: 67.3, slant: 17.9 };
 
-const IMAGE_SIZES: Record<string, [number, number]> = {
-  "/home/work/hunar-voice.webp": [1348, 1090],
-  "/home/work/kotak-neo.webp": [1140, 1058],
-  "/home/work/blr-pulse.webp": [876, 1171],
-  "/home/work/jiva.webp": [1380, 1111],
-  "/home/work/apperture.webp": [1416, 1170],
+// The phone versions of the screenshots, exported from Ira's mobile frame (bezels and shadows
+// included) at 4x; sizes in px at 1x. Each sits on the card's bottom edge.
+const MOBILE_SHOTS: Record<string, { src: string; width: number; height: number }> = {
+  "/home/work/hunar-voice.webp": { src: "/home/work/mobile/hunar-voice.webp", width: 332, height: 251.5 },
+  "/home/work/kotak-neo.webp": { src: "/home/work/mobile/kotak-neo.webp", width: 289.5, height: 235.5 },
+  "/home/work/jiva.webp": { src: "/home/work/mobile/jiva.webp", width: 332, height: 209 },
+  "/home/work/blr-pulse.webp": { src: "/home/work/mobile/blr-pulse.webp", width: 216, height: 234.5 },
+  "/home/work/apperture.webp": { src: "/home/work/mobile/apperture.webp", width: 323, height: 227 },
 };
 
 function CardBody({ project, on }: { project: SelectedProject; on: boolean }) {
-  const [w, h] = IMAGE_SIZES[project.image] ?? [1000, 800];
+  const shot = MOBILE_SHOTS[project.image];
   const img = project.mobileImage;
   return (
     <div
@@ -269,16 +271,17 @@ function CardBody({ project, on }: { project: SelectedProject; on: boolean }) {
         </h3>
         <p className="text-[14px] leading-[19px] tracking-[-0.04em] text-zinc-600">{project.description}</p>
       </div>
-      {/* Screenshots sit where Ira's mobile frame puts them; the taller card shows a bit more. */}
-      <Image
-        src={project.image}
-        alt={project.imageAlt}
-        width={w}
-        height={h}
-        sizes="360px"
-        className="absolute max-w-none"
-        style={{ left: img.left, top: img.top, width: img.width, height: (img.width * h) / w }}
-      />
+      {shot && (
+        <Image
+          src={shot.src}
+          alt={project.imageAlt}
+          width={Math.round(shot.width * 4)}
+          height={Math.round(shot.height * 4)}
+          sizes="340px"
+          className="absolute max-w-none"
+          style={{ left: img.left, top: WORK_CARD.height - shot.height, width: shot.width, height: shot.height }}
+        />
+      )}
     </div>
   );
 }
@@ -395,7 +398,8 @@ export function MobileWork() {
 // Two big pages on the right, bleeding off the edge (from Ira's updated mobile frame), rotated
 // about their top-left corners; the How Might We page lies on top.
 const DISHA_PAGES = [
-  { page: 0, left: 216.8, top: 73.2, width: 185, rotate: -8.5 },
+  // 8px lower and 4px right of the frame so the corner clears "going" on every phone.
+  { page: 0, left: 220.8, top: 81.2, width: 185, rotate: -8.5 },
   { page: 1, left: 232.4, top: 236.8, width: 200, rotate: 5 },
 ];
 
@@ -404,7 +408,7 @@ export function MobileDisha() {
     <Stage
       height={507.5}
       labelledBy="disha-heading-m"
-      bands={<Band top={130.5} height={337} cell={[22.1, 20.9]} firstLine={9.5} />}
+      bands={<Band top={130.5} height={337} cell={[22.1, 20.9]} firstLine={9.5} light />}
     >
       <p className={`absolute left-[32px] top-[29px] ${label12}`}>{disha.label}</p>
       <h2
