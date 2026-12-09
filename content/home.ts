@@ -63,6 +63,8 @@ export type SelectedProject = {
   // Where the screenshot sits in the 1168 × 591 card on desktop, from Ira's frames
   // (natural size; the card clips anything past its edges).
   imageBox: { left: number; top: number; width: number; height: number };
+  // Where the screenshot sits in the 345px-wide card on phones, from Ira's mobile frame.
+  mobileImage: { left: number; top: number; width: number };
 };
 
 export const selectedWork: SelectedProject[] = [
@@ -74,6 +76,7 @@ export const selectedWork: SelectedProject[] = [
     href: "https://hunar.ai/sign-up",
     external: true,
     image: "/home/work/hunar-voice.webp",
+    mobileImage: { left: 12.1, top: 204, width: 347.1 },
     imageAlt: "Hunar Voice campaign setup screen with the calling agent and campaign forecast",
     imageBox: { left: 494, top: 62, width: 674, height: 545 },
   },
@@ -85,6 +88,7 @@ export const selectedWork: SelectedProject[] = [
     href: "https://neo.kotaksecurities.com/",
     external: true,
     image: "/home/work/kotak-neo.webp",
+    mobileImage: { left: 27.9, top: 219.4, width: 282.2 },
     imageAlt: "Kotak Neo SIP calculator and stock basket screens",
     imageBox: { left: 556, top: 63, width: 570, height: 529 },
   },
@@ -97,6 +101,7 @@ export const selectedWork: SelectedProject[] = [
     href: "/case-studies/bial-pulse.pdf",
     external: true,
     image: "/home/work/blr-pulse.webp",
+    mobileImage: { left: 64.3, top: 225, width: 216.8 },
     imageAlt: "BLR Pulse app home screen with flight status and rewards",
     imageBox: { left: 669, top: 6, width: 438, height: 586 },
   },
@@ -110,6 +115,7 @@ export const selectedWork: SelectedProject[] = [
     href: "/case-studies/jiva.pdf",
     external: true,
     image: "/home/work/jiva.webp",
+    mobileImage: { left: 14.9, top: 246.2, width: 331.2 },
     imageAlt: "JIVA legal research assistant showing an Act with its amendment history",
     imageBox: { left: 491, top: 35, width: 690, height: 555 },
   },
@@ -121,6 +127,7 @@ export const selectedWork: SelectedProject[] = [
     href: "/case-studies/apperture.pdf",
     external: true,
     image: "/home/work/apperture.webp",
+    mobileImage: { left: 21.8, top: 227.4, width: 354 },
     imageAlt: "Apperture SQL editor with a spreadsheet view and an AI query prompt",
     imageBox: { left: 460, top: 15, width: 708, height: 585 },
   },
@@ -132,6 +139,13 @@ export const hats = {
   body: [
     "I’ve crafted *marketing* narratives, *fundraise* pitches, and even",
     "worked with *APIs* to deploy solutions for *enterprise* clients.",
+  ],
+  // Phones break the same copy into these lines (from Ira's mobile frame).
+  mobileLines: [
+    "Apart from design",
+    "I’ve crafted *marketing* narratives, *fundraise*",
+    "pitches, and even worked with *APIs* to deploy",
+    "solutions for *enterprise* clients.",
   ],
   label: "The multiple hats I wear",
   // Two spreads, flipped with the arrows. Each page is one collage exported from Ira's Figma

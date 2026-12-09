@@ -33,22 +33,22 @@ export default function Nav() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-zinc-50 transition-transform duration-300 ${
+      className={`sticky top-0 z-50 bg-paper lg:bg-zinc-50 transition-transform duration-300 ${
         hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
       <nav
         aria-label="Main"
         onFocus={() => setHidden(false)}
-        className="relative mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-4 lg:block lg:h-[110px] lg:px-0"
+        className="relative mx-auto flex h-[75px] max-w-[1280px] items-center justify-between px-[26px] lg:block lg:h-[110px] lg:px-0"
       >
         <Link
           href="/"
-          className="font-serif text-[30px] italic leading-[30px] tracking-[-0.04em] text-zinc-900 lg:absolute lg:left-[56px] lg:top-[40px]"
+          className="font-serif text-[20px] italic leading-[20px] tracking-[-0.04em] text-zinc-900 lg:absolute lg:left-[56px] lg:top-[40px] lg:text-[30px] lg:leading-[30px]"
         >
           Ira.
         </Link>
-        <ul className="flex h-[38px] items-center gap-5 text-[14px] font-medium uppercase leading-none text-zinc-500 lg:absolute lg:right-[56px] lg:top-[36px] lg:gap-8 lg:text-[16px]">
+        <ul className="flex h-[38px] items-center gap-[22.5px] text-[12px] font-medium uppercase leading-none text-zinc-500 lg:absolute lg:right-[56px] lg:top-[36px] lg:gap-8 lg:text-[16px]">
           {items.map((item) => {
             const active = item.href === pathname;
             return (
@@ -72,7 +72,7 @@ export default function Nav() {
             <a
               href={links.email}
               aria-label="Say hello: email helloiraakbar@gmail.com"
-              className="group grid h-[38px] items-center rounded-full bg-paper px-[18px] shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900"
+              className="group grid h-[31px] items-center rounded-full bg-paper px-[18px] shadow-[0_8px_13px_-3px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900 lg:h-[38px] lg:shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)]"
             >
               {/* Both labels share one grid cell so the pill keeps its width when it swaps. */}
               <span className="col-start-1 row-start-1 group-hover:invisible group-focus-visible:invisible">Say Hello!</span>

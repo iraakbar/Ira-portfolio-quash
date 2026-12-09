@@ -35,8 +35,15 @@
 
   body {
     color: var(--ink);
-    background-color: var(--zinc-50);
+    /* White on phones (Ira's mobile frame), zinc-50 from 1024px (the desktop frame). */
+    background-color: var(--paper);
     -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      background-color: var(--zinc-50);
+    }
   }
 
   :focus-visible {
@@ -109,6 +116,21 @@
   }
 
   /* Dot grid on the Selected Work card. */
+  /* Grid bands on phones; size and position are set inline to match the scaled frame. */
+  .mobile-grid {
+    background-color: var(--zinc-100);
+    background-image:
+      linear-gradient(var(--zinc-200) 1px, transparent 1px),
+      linear-gradient(90deg, var(--zinc-200) 1px, transparent 1px);
+  }
+
+  /* Work card dots on phones: 43 × 45 grid from Ira's mobile frame, as light as on desktop. */
+  .mobile-card-dots {
+    background-image: radial-gradient(1.5px 2px at center, var(--zinc-100) 100%, transparent 100%);
+    background-size: 43px 45px;
+    background-position: -11.5px -24.5px;
+  }
+
   .card-dots {
     /* Small, soft oval dots (about 3 × 4px) on a 26 × 45px grid, from Ira's update, kept very light (zinc-100) so they stay quiet. */
     background-image: radial-gradient(1.5px 2px at center, var(--zinc-100) 100%, transparent 100%);
