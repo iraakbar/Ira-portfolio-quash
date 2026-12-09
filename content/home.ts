@@ -81,7 +81,7 @@ export const selectedWork: SelectedProject[] = [
     meta: ["Fintech", "UX Designer", "2023"],
     title: "Kotak Neo App",
     description: "A chat assistant for stock and mutual fund investing that informed the beta launch.",
-    linkLabel: "Download App",
+    linkLabel: "View Platform",
     href: "https://neo.kotaksecurities.com/",
     external: true,
     image: "/home/work/kotak-neo.webp",

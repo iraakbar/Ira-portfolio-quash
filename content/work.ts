@@ -132,7 +132,7 @@ export const work: WorkItem[] = [
       "I conceptualised and prototyped Kotak Neo's first AI feature, exploring how a chat assistant could help users navigate stocks and mutual funds. The proof of concept helped the team evaluate the experience and informed the feature's beta launch.",
     externalUrl: "https://neo.kotaksecurities.com/",
     role: "Sr Design Consultant",
-    externalLabel: "Download App",
+    externalLabel: "View Platform",
     image: "/work/kotak-neo.webp",
     imageAlt: "Kotak Neo AI chat assistant",
   },
