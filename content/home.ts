@@ -264,9 +264,10 @@ export const disha = {
   cta: { label: "Try Disha", href: "https://disha.hunar.ai/" },
   // One page per scroll step for the paper stack. Blank until Ira redoes the images.
   pages: [
-    { image: null, alt: "Disha page 1" },
-    { image: null, alt: "Disha page 2" },
-    { image: null, alt: "Disha page 3" },
-    { image: null, alt: "Disha page 4" },
-  ] as { image: string | null; alt: string }[],
+    { image: "/home/disha/page-1.webp", alt: "Notebook page: Disha's north star, matching job seekers with recruiters' ready jobs" },
+    { image: "/home/disha/page-2.webp", alt: "Notebook page: How Might We sticky notes grouped by job seekers' problems" },
+    { image: "/home/disha/page-3.webp", alt: "Disha's app giving CV feedback and taking a voice answer" },
+    // The poster on this page sticks out 32px above the sheet.
+    { image: "/home/disha/page-4.webp", alt: "Disha's LinkedIn poster and thank-you messages from the first candidates placed", bleedTop: 32 },
+  ] as { image: string | null; alt: string; bleedTop?: number }[],
 };

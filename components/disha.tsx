@@ -13,20 +13,42 @@ const END_HOLD = 240;
 // Paragraph 3 is three lines, so paragraph 4 and the button sit one line lower than the frame.
 const STEP_TOPS = [321.5, 399.5, 504.5, 639.5];
 
-// One sheet in the stack, with the current one on top. When the step moves on, the top sheet
-// lifts slightly and fades away to reveal the next one, like the polaroids and testimonials.
+// The paper stack from the design: the top sheet, then two sheets peeking out behind it. Every
+// sheet is a real page, so the ones behind are the pages still to come. When the step moves on,
+// the top sheet lifts and fades away (like the polaroids and testimonials), the pages behind
+// each move up one place, and the stack gets thinner until only the last page is left.
+const SLOTS = [
+  { x: 0, y: 0, rotate: -3.87, shadow: "0 2px 8px rgba(0,0,0,0.14)" },
+  { x: 9.3, y: -24.8, rotate: -0.57, shadow: "0 1px 4px rgba(0,0,0,0.12)" },
+  { x: 26.1, y: -16.3, rotate: 0, shadow: "0 1px 4px rgba(0,0,0,0.12)" },
+];
+
 function Page({ index, page }: { index: number; page: number }) {
   const item = disha.pages[index];
-  const turned = index < page;
+  const slot = index - page;
+  const turned = slot < 0;
+  const hidden = slot >= SLOTS.length;
+  const at = SLOTS[Math.min(Math.max(slot, 0), SLOTS.length - 1)];
+  const transform = turned
+    ? `translate(-8px, -12px) rotate(${at.rotate - 1}deg)`
+    : `translate(${at.x}px, ${at.y}px) rotate(${at.rotate}deg)`;
   return (
     <div
       aria-hidden={index !== page || undefined}
-      className={`absolute inset-0 bg-paper shadow-[0_2px_8px_rgba(0,0,0,0.14)] transition duration-[450ms] ease-out ${
-        turned ? "-translate-x-2 -translate-y-3 -rotate-1 opacity-0" : "opacity-100"
-      }`}
-      style={{ zIndex: disha.pages.length - index }}
+      className="absolute inset-0 origin-top-left bg-paper transition-[transform,opacity,box-shadow] duration-[600ms] ease-[cubic-bezier(0.2,0.7,0.2,1)]"
+      style={{ zIndex: disha.pages.length - index, transform, boxShadow: at.shadow, opacity: turned || hidden ? 0 : 1 }}
     >
-      {item.image && <Image src={item.image} alt={item.alt} fill sizes="512px" className="object-cover" />}
+      {item.image && (
+        <Image
+          src={item.image}
+          alt={item.alt}
+          width={1024}
+          height={1328 + (item.bleedTop ?? 0) * 2}
+          sizes="512px"
+          className="absolute left-0 w-full max-w-none"
+          style={{ top: -(item.bleedTop ?? 0) }}
+        />
+      )}
     </div>
   );
 }
@@ -94,12 +116,7 @@ export default function Disha() {
             </h2>
 
             {/* Paper stack. */}
-            <div aria-hidden="true" className="absolute left-[119.1px] top-[184.3px] h-[666.1px] w-[522.8px] bg-paper shadow-[0_1px_4px_rgba(0,0,0,0.12)]" />
-            <div
-              aria-hidden="true"
-              className="absolute left-[102.3px] top-[175.8px] h-[663.5px] w-[523.9px] origin-top-left -rotate-[0.57deg] bg-paper shadow-[0_1px_4px_rgba(0,0,0,0.12)]"
-            />
-            <div className="absolute left-[93px] top-[200.6px] h-[663.8px] w-[512.1px] origin-top-left -rotate-[3.87deg]">
+            <div className="absolute left-[93px] top-[200.6px] h-[663.8px] w-[512.1px]">
               {disha.pages.map((_, i) => (
                 <Page key={i} index={i} page={page} />
               ))}
