@@ -205,7 +205,7 @@ export function MobileProof() {
   // Back cards keep their order (right above left); the tapped card comes to the front.
   const zFor = (i: number) => (i === front ? 3 : i === 2 ? 2 : 1);
   return (
-    <Stage height={426.5} label="What people say about me" bands={<Band top={0} height={272} cell={[16, 17]} firstLine={7} />}>
+    <Stage height={443.5} label="What people say about me" bands={<Band top={0} height={272} cell={[16, 17]} firstLine={7} />}>
       <p className="absolute inset-x-0 top-[43.5px] text-center text-[13px] leading-[13px] tracking-[-0.04em] text-zinc-900">
         {proof.lead}
       </p>
@@ -334,7 +334,8 @@ export function MobileWork() {
       ref={outer}
       aria-labelledby="work-heading-m"
       className="relative lg:hidden"
-      style={{ height: frameH + WORK_STEP * (count - 1) + WORK_END_HOLD }}
+      // 38px after the card + the Disha label's 29px = the 67px gap used between sections.
+      style={{ height: frameH + WORK_STEP * (count - 1) + WORK_END_HOLD, marginBottom: 38 * scale }}
     >
       <div className="sticky overflow-hidden" style={{ top: `max(12px, calc((100vh - ${frameH}px) / 2))`, height: frameH }}>
         <div
@@ -551,26 +552,26 @@ export function MobileHats() {
   );
 }
 
-/* ---------------------------------------------------- Out of office (frame y 4680–5460) */
+/* ------------------------------------- Out of office (frame y 4715–5460, 67px below the notebook) */
 
 // Polaroids at 139 × 197.5, rotated about the top-left corner; stacking order from the frame.
 const POLAROID_W = 139;
 const POLAROID_H = 197.5;
 const POLAROID_SPOTS: Record<string, { left: number; top: number; rotate: number; z: number }> = {
-  "/home/polaroids/mini-series.webp": { left: 216, top: 300, rotate: 0.5, z: 1 },
-  "/home/polaroids/sketchbook.webp": { left: 66.5, top: 379.5, rotate: 0, z: 2 },
-  "/home/polaroids/karaoke.webp": { left: 19.9, top: 203.1, rotate: -5.29, z: 3 },
-  "/home/polaroids/ai-summit.webp": { left: 145.4, top: 131.9, rotate: -2.72, z: 4 },
-  "/home/polaroids/pizza.webp": { left: 187.7, top: 509.3, rotate: 4.77, z: 5 },
+  "/home/polaroids/mini-series.webp": { left: 216, top: 265, rotate: 0.5, z: 1 },
+  "/home/polaroids/sketchbook.webp": { left: 66.5, top: 344.5, rotate: 0, z: 2 },
+  "/home/polaroids/karaoke.webp": { left: 19.9, top: 168.1, rotate: -5.29, z: 3 },
+  "/home/polaroids/ai-summit.webp": { left: 145.4, top: 96.9, rotate: -2.72, z: 4 },
+  "/home/polaroids/pizza.webp": { left: 187.7, top: 474.3, rotate: 4.77, z: 5 },
 };
 
 export function MobileOutOfOffice() {
   return (
-    <Stage height={780} labelledBy="ooo-heading-m">
-      <h2 id="ooo-heading-m" className={`absolute inset-x-0 top-[48px] text-center ${label12}`}>
+    <Stage height={745} labelledBy="ooo-heading-m">
+      <h2 id="ooo-heading-m" className={`absolute inset-x-0 top-[13px] text-center ${label12}`}>
         {outOfOffice.label}
       </h2>
-      <p className="absolute inset-x-0 top-[68px] text-center text-[14px] leading-[14px] tracking-[-0.04em] text-zinc-900">
+      <p className="absolute inset-x-0 top-[33px] text-center text-[14px] leading-[14px] tracking-[-0.04em] text-zinc-900">
         {outOfOffice.title}
       </p>
       <ul>
