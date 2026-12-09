@@ -275,11 +275,11 @@ export const disha = {
       lines: ["Experimented with *marketing and distribution* to", "reach real users and that was realllly tough! 🤯"],
     },
   ],
-  // Phones: the first three paragraphs with the line breaks from Ira's mobile frame.
+  // Phones: the first three paragraphs with the line breaks from Ira's mobile frame (*red*).
   mobileParagraphs: [
-    ["Disha was my attempt at", "democratising career guidance", "for India's frontline workforce."],
-    ["Before building it, I lived it.", "Personally counselled job", "seekers and validated the idea", "through a concierge MVP."],
-    ["Then I designed, coded and", "shipped a", "live product using AI.", "And took it to the world."],
+    ["Disha was my attempt at", "democratising career guidance for", "*India's frontline workforce.*"],
+    ["Before building it, I lived it.", "Personally counselled job seekers", "and validated the idea through a", "concierge MVP."],
+    ["Then I *designed, coded and*", "*shipped* a live product using AI.", "And took it to the world."],
   ],
   cta: { label: "Try Disha", href: "https://disha.hunar.ai/" },
   // One page per scroll step for the paper stack. Blank until Ira redoes the images.
