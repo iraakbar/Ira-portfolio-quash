@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { outOfOffice, polaroids } from "@/content/home";
+import Snake, { SNAKE_HEIGHT, SNAKE_TOP } from "@/components/snake";
 
 // Collage drawn at its Figma size (1280 × 764) and scaled down to fit narrower screens.
 const STAGE_W = 1280;
@@ -49,7 +50,11 @@ export default function OutOfOffice() {
             className="relative origin-top-left"
             style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}
           >
-            <li aria-hidden="true" className="grid-band absolute bottom-0 left-0 top-[342px] w-[1252px] !bg-[position:33px_0]" />
+            <li aria-hidden="true" className="grid-band absolute bottom-0 left-0 top-[342px] w-[1280px] !bg-[position:33px_0]" />
+            {/* Snake game in the free grid under the polaroids (desktop for now). */}
+            <li className="absolute left-0 hidden w-[1280px] lg:block" style={{ top: SNAKE_TOP, height: SNAKE_HEIGHT }}>
+              <Snake />
+            </li>
             {polaroids.map((p, i) => (
               <li
                 key={p.image}

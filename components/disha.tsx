@@ -57,12 +57,15 @@ export default function Disha() {
   const outer = useRef<HTMLDivElement>(null);
   // -1 = nothing highlighted yet.
   const [step, setStep] = useState(-1);
+  // On screens shorter than the frame, the whole frame scales down so nothing is cut off.
+  const [fit, setFit] = useState(1);
   const page = Math.min(Math.max(step, 0), disha.pages.length - 1);
 
   useEffect(() => {
     const onScroll = () => {
       const el = outer.current;
       if (!el || window.innerWidth < 1024) return;
+      setFit(Math.min(1, window.innerHeight / FRAME));
       const passed = -el.getBoundingClientRect().top;
       setStep(Math.min(disha.steps.length - 1, Math.max(-1, Math.floor(passed / STEP) - 1)));
     };
@@ -99,12 +102,15 @@ export default function Disha() {
       <div
         ref={outer}
         className="relative hidden lg:block"
-        style={{ height: FRAME + STEP * disha.steps.length + END_HOLD }}
+        style={{ height: FRAME * fit + STEP * disha.steps.length + END_HOLD }}
       >
-        <div className="sticky top-[min(0px,calc(100vh-926px))] h-[926px] overflow-hidden">
-          {/* Grid band (46.25 × 35.5 squares), full width. */}
-          <div aria-hidden="true" className="disha-band absolute bottom-[146px] left-[max(0px,calc(50%-633px))] right-0 top-[211px]" />
-          <div className="relative mx-auto h-full max-w-[1280px]">
+        <div className="sticky top-0 overflow-hidden" style={{ height: FRAME * fit }}>
+          {/* Grid band (46.25 × 35.5 squares), edge to edge and down past the paper stack. */}
+          <div aria-hidden="true" className="disha-band absolute inset-x-0 bottom-0" style={{ top: 211 * fit }} />
+          <div
+            className="absolute left-1/2 top-0 h-[926px] w-[1280px] origin-top"
+            style={{ transform: `translateX(-50%) scale(${fit})` }}
+          >
             <p className="absolute inset-x-0 top-[50.4px] text-center text-[16px] font-medium uppercase leading-[16px] text-zinc-500">
               {disha.label}
             </p>

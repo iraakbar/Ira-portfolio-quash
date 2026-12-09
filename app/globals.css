@@ -95,7 +95,7 @@
       linear-gradient(var(--zinc-200) 1px, transparent 1px),
       linear-gradient(90deg, var(--zinc-200) 1px, transparent 1px);
     background-size: 46.25px 35.5px;
-    background-position: calc(50vw - 640px - max(0px, calc(50vw - 633px))) 0;
+    background-position: calc(50% - 640px) 0;
   }
 
   /* Grid paper notebook page. */
