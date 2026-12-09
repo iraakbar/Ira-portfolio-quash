@@ -4,8 +4,7 @@ import { contact } from "@/content/site";
 export default function Footer() {
   return (
     <footer id="contact" className="bg-zinc-900 text-zinc-50">
-      <div className="lg:d-stage" style={{ "--h": 406 } as React.CSSProperties}>
-      <div className="mx-auto max-w-[1280px] px-[26px] pb-12 pt-16 lg:d-frame lg:max-w-none lg:px-[98px] lg:pb-12 lg:pt-[88px]">
+      <div className="mx-auto max-w-[1280px] px-[26px] pb-12 pt-16 lg:min-h-[406px] lg:px-[98px] lg:pb-12 lg:pt-[88px]">
         <h2 className="font-serif text-[30px] italic leading-[36px] tracking-[-0.04em] lg:text-[40px] lg:leading-[44px]">{contact.heading}</h2>
         <p className="mt-2 text-[14px] leading-[19px] tracking-[-0.04em] text-zinc-400 lg:mt-3 lg:text-[20px] lg:leading-[27px]">{contact.subline}</p>
         <a
@@ -34,7 +33,6 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-      </div>
       </div>
     </footer>
   );

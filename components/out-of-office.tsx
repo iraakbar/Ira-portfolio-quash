@@ -26,14 +26,13 @@ export default function OutOfOffice() {
   }, []);
 
   return (
-    <section id="out-of-office" aria-labelledby="ooo-heading" className="d-stage overflow-hidden" style={{ "--h": 891 } as React.CSSProperties}>
-      {/* The grid band runs edge to edge behind the scaled frame. */}
+    <section id="out-of-office" aria-labelledby="ooo-heading" className="relative pt-20 lg:pt-0">
+      {/* On screens wider than the frame the grid band carries on to the edges. */}
       <div
         aria-hidden="true"
-        className="grid-band grid-band-ooo absolute inset-x-0 bottom-0"
-        style={{ top: "calc(469px * var(--s, 1))" }}
+        className="grid-band grid-band-ooo absolute inset-x-0 bottom-0 top-[469px] hidden min-[1281px]:block"
       />
-      <div className="d-frame">
+      <div className="relative mx-auto max-w-[1280px]">
         <div className="px-4 text-center lg:h-[127px] lg:px-0">
           <h2
             id="ooo-heading"
@@ -51,7 +50,7 @@ export default function OutOfOffice() {
             className="relative origin-top-left"
             style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}
           >
-            <li aria-hidden="true" className="grid-band grid-band-inner absolute bottom-0 left-0 top-[342px] w-[1280px] !bg-[position:33px_0]" />
+            <li aria-hidden="true" className="grid-band absolute bottom-0 left-0 top-[342px] w-[1280px] !bg-[position:33px_0]" />
             {/* Snake game in the free grid under the polaroids (desktop for now). */}
             <li className="absolute left-0 hidden w-[1280px] lg:block" style={{ top: SNAKE_TOP, height: SNAKE_HEIGHT }}>
               <Snake />
