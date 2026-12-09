@@ -10,7 +10,8 @@ const FRAME = 926;
 const STEP = 420;
 const END_HOLD = 240;
 // Paragraph tops in the frame.
-const STEP_TOPS = [321.5, 399.5, 504.5, 612.5];
+// Paragraph 3 is three lines, so paragraph 4 and the button sit one line lower than the frame.
+const STEP_TOPS = [321.5, 399.5, 504.5, 639.5];
 
 // One sheet in the stack, with the current one on top. When the step moves on, the top sheet
 // lifts slightly and fades away to reveal the next one, like the polaroids and testimonials.
@@ -115,7 +116,8 @@ export default function Disha() {
                   </span>
                 ))}
                 {s.aside && (
-                  <span className="mt-[11px] block pl-[3.5px] text-[14px] font-medium uppercase leading-[14px] tracking-[0.05em]">
+                  // Stays faded even when its paragraph is highlighted, as in the design.
+                  <span className={`mt-[11px] block pl-[3.5px] text-[14px] font-medium uppercase leading-[14px] tracking-[0.05em] ${i === step ? "opacity-40" : ""}`}>
                     {s.aside}
                   </span>
                 )}
@@ -125,7 +127,7 @@ export default function Disha() {
               href={disha.cta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="absolute left-[734px] top-[699px] flex h-[38px] items-center rounded-full bg-paper px-[18px] text-[16px] font-medium uppercase leading-none text-zinc-500 shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900"
+              className="absolute left-[734px] top-[726px] flex h-[38px] items-center rounded-full bg-paper px-[18px] text-[16px] font-medium uppercase leading-none text-zinc-500 shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900"
             >
               {disha.cta.label}
             </a>
