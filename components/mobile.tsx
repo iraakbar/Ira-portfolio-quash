@@ -135,9 +135,9 @@ export function MobileHero() {
 // unrotated card, rotated about its centre.
 const CARD_SCALE = 0.569;
 const CARD_SLOTS = [
-  { left: 133.5, top: 210.1, rotate: 0 }, // front (Krishna)
-  { left: 38.4, top: 217.1, rotate: -5 }, // left (Himanshu)
-  { left: 199.5, top: 218.3, rotate: 4.6 }, // right (Ayush)
+  { left: 38.4, top: 217.1, rotate: -5 }, // left, at the back (Himanshu)
+  { left: 133.5, top: 210.1, rotate: 0 }, // middle (Ayush)
+  { left: 199.5, top: 218.3, rotate: 4.6 }, // right, in front (Krishna)
 ];
 
 function QuoteCard({ item, slot, z, onTap }: { item: CardQuote; slot: (typeof CARD_SLOTS)[number]; z: number; onTap: () => void }) {
@@ -187,9 +187,10 @@ function QuoteCard({ item, slot, z, onTap }: { item: CardQuote; slot: (typeof CA
 }
 
 export function MobileProof() {
-  const [front, setFront] = useState(0);
+  const [front, setFront] = useState(2);
   // Back cards keep their order (right above left); the tapped card comes to the front.
-  const zFor = (i: number) => (i === front ? 3 : i === 2 ? 2 : 1);
+  // Left to right, each card over the one before it; a tapped card comes to the front.
+  const zFor = (i: number) => (i === front ? 4 : i + 1);
   return (
     <Stage height={449.5} label="What people say about me" bands={<Band top={0} height={288} cell={[16, 18]} firstLine={7} />}>
       <p className="absolute inset-x-0 top-[55.5px] text-center text-[13px] leading-[13px] tracking-[-0.04em] text-zinc-900">
