@@ -9,9 +9,9 @@ import { disha } from "@/content/home";
 const FRAME = 926;
 const STEP = 420;
 const END_HOLD = 240;
-// Paragraph tops in the frame.
+// Paragraph tops in the frame (the text column sits 18px higher than the Figma frame, per Ira).
 // Paragraph 3 is three lines, so paragraph 4 and the button sit one line lower than the frame.
-const STEP_TOPS = [321.5, 399.5, 504.5, 639.5];
+const STEP_TOPS = [303.5, 381.5, 486.5, 621.5];
 
 // The paper stack from the design: the top sheet, then two sheets peeking out behind it. Every
 // sheet is a real page, so the ones behind are the pages still to come. When the step moves on,
@@ -129,7 +129,7 @@ export default function Disha() {
               ))}
             </div>
 
-            <p className={`absolute left-[733.5px] top-[270.5px] ${activeClass(step === -1)}`}>
+            <p className={`absolute left-[733.5px] top-[252.5px] ${activeClass(step === -1)}`}>
               {disha.question}
             </p>
             {disha.steps.map((s, i) => (
@@ -151,7 +151,7 @@ export default function Disha() {
               href={disha.cta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="absolute left-[734px] top-[726px] flex h-[38px] items-center rounded-full bg-paper px-[18px] text-[16px] font-medium uppercase leading-none text-zinc-500 shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900"
+              className="absolute left-[734px] top-[708px] flex h-[38px] items-center rounded-full bg-paper px-[18px] text-[16px] font-medium uppercase leading-none text-zinc-500 shadow-[0_10px_16px_-4px_rgba(255,122,80,0.95)] transition-colors hover:text-zinc-900"
             >
               {disha.cta.label}
             </a>
