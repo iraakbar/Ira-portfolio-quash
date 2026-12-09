@@ -32,7 +32,7 @@ export const cardQuotes: CardQuote[] = [
   {
     name: "Krishna Khandelwal",
     role: ["Founder", "Hunar.ai"],
-    quote: "Ira has a gift for finding the story in all of it and making it clear and compelling.",
+    quote: "Ira has a gift for turning a founder’s vision into something real: clear, compelling and ready to ship.",
     linkedin: "https://www.linkedin.com/in/krishna-khandelwal/",
   },
   {
