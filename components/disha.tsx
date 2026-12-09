@@ -105,8 +105,9 @@ export default function Disha() {
         style={{ height: FRAME * fit + STEP * disha.steps.length + END_HOLD }}
       >
         <div className="sticky top-0 overflow-hidden" style={{ height: FRAME * fit }}>
-          {/* Grid band (46.25 × 35.5 squares), edge to edge and down past the paper stack. */}
-          <div aria-hidden="true" className="disha-band absolute inset-x-0 bottom-0" style={{ top: 211 * fit }} />
+          {/* Grid band (46.25 × 35.5 squares), edge to edge. It ends under the button, with the
+              paper stack hanging over its bottom edge as in the design. */}
+          <div aria-hidden="true" className="disha-band absolute inset-x-0" style={{ top: 211 * fit, height: (780 - 211) * fit }} />
           <div
             className="absolute left-1/2 top-0 h-[926px] w-[1280px] origin-top"
             style={{ transform: `translateX(-50%) scale(${fit})` }}
