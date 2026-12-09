@@ -33,14 +33,15 @@ export default function Nav() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-paper lg:bg-zinc-50 transition-transform duration-300 ${
+      className={`sticky top-0 z-50 bg-paper lg:h-[calc(110px*var(--s,1))] lg:bg-zinc-50 transition-transform duration-300 ${
         hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
       <nav
         aria-label="Main"
         onFocus={() => setHidden(false)}
-        className="relative mx-auto flex h-[75px] max-w-[1280px] items-center justify-between px-[26px] pb-[4px] lg:block lg:h-[110px] lg:px-0 lg:pb-0"
+        style={{ "--h": 110 } as React.CSSProperties}
+        className="relative mx-auto flex h-[75px] max-w-[1280px] items-center justify-between px-[26px] pb-[4px] lg:d-frame lg:block lg:max-w-none lg:px-0 lg:pb-0"
       >
         <Link
           href="/"

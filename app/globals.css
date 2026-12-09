@@ -80,19 +80,42 @@
     @apply inline-flex items-center gap-1.5 rounded-full border border-ink bg-paper px-6 py-2.5 text-[15px] font-medium transition-colors hover:bg-ink hover:text-paper;
   }
 
-  /* Grid paper band from the Figma design: 40px columns lined up with the 1280px frame. */
+  /* Desktop frames: each section is drawn at the 1280px design size and scaled to the window by
+     --s, so every frame keeps its spacing at any width. The section reserves the scaled height. */
+  .d-stage {
+    position: relative;
+    height: calc(var(--h) * var(--s, 1) * 1px);
+  }
+  .d-frame {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1280px;
+    height: calc(var(--h) * 1px);
+    transform: translateX(-50%) scale(var(--s, 1));
+    transform-origin: top center;
+  }
+
+  /* Grid paper band from the Figma design: 40px columns lined up with the 1280px frame. Bands
+     outside a frame run edge to edge, so their squares are scaled by --k (the section's scale). */
   .grid-band {
+    --k: var(--s, 1);
     background-color: var(--zinc-100);
     background-image:
       linear-gradient(var(--zinc-200) 1px, transparent 1px),
       linear-gradient(90deg, var(--zinc-200) 1px, transparent 1px);
-    background-size: 40px 32.4px;
-    background-position: calc(50% - 599px) 0;
+    background-size: calc(40px * var(--k)) calc(32.4px * var(--k));
+    background-position: calc(50% - 599px * var(--k)) 0;
   }
 
   /* Same grid in the Out of Office band, which is offset 12px in the design. */
   .grid-band-ooo {
-    background-position: calc(50% - 587px) 0;
+    background-position: calc(50% - 587px * var(--k)) 0;
+  }
+
+  /* A grid band drawn inside a scaled frame: the frame scales it already. */
+  .grid-band-inner {
+    --k: 1;
   }
 
   /* Grid behind the Disha section (39.1 × 32.6, from Ira's updated frame), lined up with the 1280px frame. */
@@ -101,8 +124,8 @@
     background-image:
       linear-gradient(var(--zinc-200) 1px, transparent 1px),
       linear-gradient(90deg, var(--zinc-200) 1px, transparent 1px);
-    background-size: 39.1px 32.6px;
-    background-position: calc(50% - 584.25px) 0;
+    background-size: calc(39.1px * var(--k, 1)) calc(32.6px * var(--k, 1));
+    background-position: calc(50% - 584.25px * var(--k, 1)) 0;
   }
 
   /* Grid paper notebook page. */

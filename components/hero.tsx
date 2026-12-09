@@ -4,7 +4,8 @@ import { hero } from "@/content/home";
 // Positions are from the 1280px Figma frame (below the 110px nav), from 1024px up.
 export default function Hero() {
   return (
-    <section className="relative mx-auto max-w-[1280px] px-4 pb-16 pt-16 lg:h-[460px] lg:p-0">
+    <section className="d-stage" style={{ "--h": 460 } as React.CSSProperties}>
+      <div className="d-frame">
       <h1 className="lg:absolute lg:left-[98px] lg:top-[228px]">
         <span className="block text-[20px] leading-[20px] tracking-[-0.04em] text-zinc-900">{hero.lead}</span>
         <span className="mt-[11px] block font-serif text-[52px] italic leading-[64px] tracking-[-0.04em] text-zinc-900 lg:text-[64px]">
@@ -30,6 +31,7 @@ export default function Hero() {
           <br />
           {hero.focus}
         </p>
+      </div>
       </div>
     </section>
   );

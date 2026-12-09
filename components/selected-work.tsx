@@ -130,19 +130,29 @@ function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => v
   );
 }
 
-// Where the pinned card sits: centred in windows taller than the frame (so big screens don't get
-// all their spare space below it), at the top otherwise. Matches the sticky top in the markup.
-const pinTop = () => Math.max(0, (window.innerHeight - FRAME) / 2);
+// The pinned frame uses the page scale (which already fits the window) and sits centred in the
+// window. All CSS, so the browser pins it without a jump.
+const PIN_STYLE = {
+  "--sp": "var(--s, 1)",
+  height: `calc(${FRAME}px * var(--sp) + ${STEP * 4 + END_HOLD}px)`,
+} as React.CSSProperties;
+const STICKY_STYLE = {
+  top: `calc((var(--vh, ${FRAME}) * 1px - ${FRAME}px * var(--sp)) / 2)`,
+  height: `calc(${FRAME}px * var(--sp))`,
+} as React.CSSProperties;
 
 export default function SelectedWork() {
   const outer = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const sticky = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
       const el = outer.current;
-      if (!el || window.innerWidth < 1024) return;
-      const passed = pinTop() - el.getBoundingClientRect().top;
+      const pin = sticky.current;
+      if (!el || !pin || window.innerWidth < 1024) return;
+      // How far the page has scrolled past the point where the card pinned.
+      const passed = pin.getBoundingClientRect().top - el.getBoundingClientRect().top;
       setActive(Math.min(selectedWork.length - 1, Math.max(0, Math.floor(passed / STEP))));
     };
     onScroll();
@@ -156,8 +166,9 @@ export default function SelectedWork() {
 
   const select = (i: number) => {
     const el = outer.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - pinTop();
+    const pin = sticky.current;
+    if (!el || !pin) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(pin).top);
     window.scrollTo({ top: top + i * STEP + 1, behavior: "smooth" });
   };
 
@@ -167,9 +178,13 @@ export default function SelectedWork() {
       <div
         ref={outer}
         className="relative hidden lg:block"
-        style={{ height: FRAME + STEP * (selectedWork.length - 1) + END_HOLD }}
+        style={PIN_STYLE}
       >
-        <div className="sticky top-[max(0px,calc((100vh-800px)/2))] mx-auto h-[800px] max-w-[1280px]">
+        <div ref={sticky} className="sticky" style={STICKY_STYLE}>
+          <div
+            className="absolute left-1/2 top-0 h-[800px] w-[1280px] origin-top"
+            style={{ transform: "translateX(-50%) scale(var(--sp))" }}
+          >
           <h2
             id="work-heading"
             className="absolute left-[66px] top-[93.4px] text-[16px] font-medium uppercase leading-[16px] text-zinc-500"
@@ -191,6 +206,7 @@ export default function SelectedWork() {
               </div>
             ))}
           </article>
+          </div>
         </div>
       </div>
 
