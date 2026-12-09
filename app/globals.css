@@ -110,9 +110,10 @@
 
   /* Dot grid on the Selected Work card. */
   .card-dots {
-    background-image: radial-gradient(circle, var(--zinc-300) 1.4px, transparent 1.6px);
-    background-size: 43px 45px;
-    background-position: -17px 18px;
+    /* Small, soft oval dots (about 3 × 4px) on a 26 × 45px grid, from Ira's update. */
+    background-image: radial-gradient(1.5px 2px at center, var(--zinc-200) 100%, transparent 100%);
+    background-size: 26px 45px;
+    background-position: -1px 18px;
   }
 
   /* Rounded grey frame that holds work and Elsewhere images. */

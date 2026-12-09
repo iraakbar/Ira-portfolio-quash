@@ -99,7 +99,7 @@ function Tabs({ active, onSelect }: { active: number; onSelect: (i: number) => v
   const count = selectedWork.length;
   return (
     <div
-      className="absolute top-[110px] h-[40px]"
+      className="absolute top-[95px] h-[40px]"
       style={{ right: 1280 - (790 + TAB_PITCH * (count - 1) + TAB_W), width: TAB_PITCH * (count - 1) + TAB_W }}
       role="tablist"
       aria-label="Selected projects"
@@ -168,12 +168,12 @@ export default function SelectedWork() {
         <div className="sticky top-0 mx-auto h-[800px] max-w-[1280px]">
           <h2
             id="work-heading"
-            className="absolute left-[66px] top-[108.4px] text-[16px] font-medium uppercase leading-[16px] text-zinc-500"
+            className="absolute left-[66px] top-[93.4px] text-[16px] font-medium uppercase leading-[16px] text-zinc-500"
           >
             Selected Work
           </h2>
           <Tabs active={active} onSelect={select} />
-          <article className="card-dots absolute left-[56px] right-[56px] top-[142px] z-10 h-[591px] overflow-hidden rounded-t-[12px] border-t-[6px] border-red bg-paper shadow-[0_0_10px_rgba(0,0,0,0.1)]">
+          <article className="card-dots absolute left-[56px] right-[56px] top-[127px] z-10 h-[591px] overflow-hidden rounded-t-[12px] border-t-[6px] border-red bg-paper shadow-[0_0_10px_rgba(0,0,0,0.1)]">
             {selectedWork.map((project, i) => (
               <div
                 key={project.title}

@@ -197,10 +197,10 @@ export default function Hats() {
                 className="absolute left-[681.2px] top-[47.3px] h-[198px] w-[198px] max-w-none"
               />
             )}
-            <p className="absolute left-[85px] top-[485.5px] w-[350px] text-center text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600">
+            <p className="absolute left-[85px] top-[492.5px] w-[350px] text-center text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600">
               {left.title}
             </p>
-            <p className="absolute left-[532px] top-[485.5px] w-[300px] text-center text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600">
+            <p className="absolute left-[532px] top-[492.5px] w-[300px] text-center text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600">
               {right.title}
             </p>
           </div>

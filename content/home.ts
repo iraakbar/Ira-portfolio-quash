@@ -75,7 +75,7 @@ export const selectedWork: SelectedProject[] = [
     external: true,
     image: "/home/work/hunar-voice.webp",
     imageAlt: "Hunar Voice campaign setup screen with the calling agent and campaign forecast",
-    imageBox: { left: 507, top: 59, width: 674, height: 545 },
+    imageBox: { left: 494, top: 62, width: 674, height: 545 },
   },
   {
     meta: ["Fintech", "UX Designer", "2023"],
@@ -270,7 +270,8 @@ export const disha = {
   question: "What if everyone had a career counsellor?",
   // One entry per scroll step; each line is a line break as in the design.
   steps: [
-    { lines: ["Disha was my attempt at democratising career", "guidance for India’s frontline workforce."] },
+    // Words in *asterisks* turn red while the paragraph is highlighted.
+    { lines: ["Disha was my attempt at democratising career", "guidance for *India’s frontline workforce.*"] },
     {
       lines: [
         "Before building it, I lived it.",

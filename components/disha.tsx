@@ -52,10 +52,23 @@ export default function Disha() {
     };
   }, []);
 
-  const paragraphClass = (i: number) =>
-    `text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-900 transition-opacity duration-300 ${
-      i === step ? "opacity-100" : "opacity-40"
+  // Active text is black and medium weight; the rest is faded. The question is active until the
+  // first scroll step.
+  const activeClass = (on: boolean) =>
+    `text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-900 transition-[opacity,font-weight] duration-300 ${
+      on ? "font-medium opacity-100" : "opacity-40"
     }`;
+
+  const withRed = (line: string, on: boolean) =>
+    line.split(/(\*[^*]+\*)/).map((part, k) =>
+      part.startsWith("*") ? (
+        <span key={k} className={`transition-colors duration-300 ${on ? "text-red" : ""}`}>
+          {part.slice(1, -1)}
+        </span>
+      ) : (
+        part
+      ),
+    );
 
   return (
     <section aria-labelledby="disha-heading">
@@ -91,14 +104,14 @@ export default function Disha() {
               ))}
             </div>
 
-            <p className="absolute left-[733.5px] top-[274px] text-[20px] font-medium leading-[20px] tracking-[-0.04em] text-zinc-900">
+            <p className={`absolute left-[733.5px] top-[270.5px] ${activeClass(step === -1)}`}>
               {disha.question}
             </p>
             {disha.steps.map((s, i) => (
-              <p key={i} className={`absolute left-[733.5px] ${paragraphClass(i)}`} style={{ top: STEP_TOPS[i] }}>
+              <p key={i} className={`absolute left-[733.5px] ${activeClass(i === step)}`} style={{ top: STEP_TOPS[i] }}>
                 {s.lines.map((line, j) => (
                   <span key={j} className="block whitespace-nowrap">
-                    {line}
+                    {withRed(line, i === step)}
                   </span>
                 ))}
                 {s.aside && (
@@ -135,7 +148,7 @@ export default function Disha() {
           <p className="font-medium">{disha.question}</p>
           {disha.steps.map((s, i) => (
             <p key={i} className="text-zinc-600">
-              {s.lines.join(" ")}
+              {s.lines.join(" ").replace(/\*/g, "")}
               {s.aside && <span className="mt-1 block text-[13px] font-medium uppercase">{s.aside}</span>}
             </p>
           ))}
