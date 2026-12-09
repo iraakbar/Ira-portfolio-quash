@@ -28,13 +28,8 @@ export const proof = {
 // Short verbatim excerpts so each quote fits on a card.
 export type CardQuote = { name: string; role: string[]; quote: string; linkedin: string };
 
+// Left to right on the page; each card sits on top of the one before it (Krishna in front).
 export const cardQuotes: CardQuote[] = [
-  {
-    name: "Krishna Khandelwal",
-    role: ["Founder", "Hunar.ai"],
-    quote: "Ira has a gift for turning a founder’s vision into something real: clear, compelling and ready to ship.",
-    linkedin: "https://www.linkedin.com/in/krishna-khandelwal/",
-  },
   {
     name: "Himanshu Kalra",
     role: ["Co-founder", "Parallel"],
@@ -47,6 +42,12 @@ export const cardQuotes: CardQuote[] = [
     role: ["Founder", "Quash"],
     quote: "She’s observant, asks sharp questions, and picks up on details that are easy to overlook.",
     linkedin: "https://www.linkedin.com/in/ayushshrivastavaa/",
+  },
+  {
+    name: "Krishna Khandelwal",
+    role: ["Founder", "Hunar.ai"],
+    quote: "Ira has a gift for turning a founder’s vision into something real: clear, compelling and ready to ship.",
+    linkedin: "https://www.linkedin.com/in/krishna-khandelwal/",
   },
 ];
 

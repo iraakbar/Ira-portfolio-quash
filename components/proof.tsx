@@ -1,10 +1,11 @@
 import { type CardQuote, cardQuotes, proof } from "@/content/home";
 
 // Card slots from the Figma frame (relative to the 520px grid band, card 276 × 291).
+// Left to right, each card in front of the one before it (Ira's updated layout).
 const slots = [
-  { left: 781, top: 106, rotate: 0, z: 3 }, // front
-  { left: 616, top: 118, rotate: -5, z: 1 }, // back left
-  { left: 895, top: 120, rotate: 4.6, z: 2 }, // back right
+  { left: 616, top: 118, rotate: -5, z: 1 }, // left, at the back (Himanshu)
+  { left: 781, top: 106, rotate: 0, z: 2 }, // middle (Ayush)
+  { left: 895, top: 120, rotate: 4.6, z: 3 }, // right, in front (Krishna)
 ];
 
 function Card({ item, slot }: { item: CardQuote; slot: (typeof slots)[number] }) {
