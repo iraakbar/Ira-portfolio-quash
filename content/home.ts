@@ -134,73 +134,47 @@ export const hats = {
     "worked with *APIs* to deploy solutions for *enterprise* clients.",
   ],
   label: "The multiple hats I wear",
-  // Each spread is two notebook pages; the arrows flip between spreads. The first spread uses
-  // sheets (story over a blank back sheet, flowchart with a photo); the rest are exports placed
-  // as-is from Ira's reference.
+  // Two spreads, flipped with the arrows. Each page is one collage exported from Ira's Figma
+  // (photos, tilts and shadows included), placed at its position in her reference (box px).
   spreads: [
     [
       {
-        title: "Neha’s Weekly Short Stories",
-        image: "/home/hats/neha-empty-classroom.webp",
-        alt: "Last Week with Neha: The Empty Classroom, a short story about a teaching job platform",
-        backSheet: true,
+        title: "Product Comms & Content",
+        image: "/home/hats/product-comms.webp",
+        alt: "Last Week with Neha newsletter: The Empty Classroom",
+        box: { left: 80, top: 18.7, width: 369.5, height: 452.5 },
+        captionX: 274,
       },
       {
-        title: "API Workflows for Quick Commerce Ecosystem",
-        image: "/home/hats/api-workflow.webp",
-        alt: "Flowchart of voice agent calls for a quick-commerce trucking workflow",
-        photo: { src: "/home/hats/blowhorn-truck.webp", alt: "A delivery truck with its lock and seal" },
-      },
-    ],
-    [
-      {
-        title: "Demo Videos for Users",
-        image: "/home/hats/demo-videos.webp",
-        alt: "Hunar Voice tutorials playlist on YouTube",
-        placed: true,
-      },
-      {
-        title: "Release Comms",
-        image: "/home/hats/release-comms.webp",
-        alt: "On the Plate release email: Manage your team directly from dashboard",
-        placed: true,
+        title: "Product Marketing & Events",
+        image: "/home/hats/product-marketing.webp",
+        alt: "Ira speaking at an event, a Hunar LinkedIn video, and the Autonomous AI HRs campaign",
+        box: { left: 534, top: 56.6, width: 347.5, height: 418.5 },
+        captionX: 685.5,
       },
     ],
     [
       {
-        title: "Marketing Videos",
-        image: "/home/hats/marketing-videos.webp",
-        alt: "Hunar.AI LinkedIn video of Ira talking about conversations revealing signals",
-        placed: true,
+        title: "Fundraise Narratives, Sales\nCollaterals and Demos",
+        image: "/home/hats/fundraise-sales.webp",
+        alt: "Sales slide on frontline workforce over a chart of growth in training and L&D budgets",
+        box: { left: 112, top: 30.4, width: 325, height: 425 },
+        captionX: 263.5,
       },
       {
-        title: "Sales Demos",
-        image: "/home/hats/sales-demos.webp",
-        alt: "A sales demo call with a shared spreadsheet",
-        placed: true,
-      },
-    ],
-    [
-      {
-        title: "Sales Pitches",
-        image: "/home/hats/sales-pitches.webp",
-        alt: "Sales pitch slide: Frontline workforce is business critical, with news clippings",
-        placed: true,
-      },
-      {
-        title: "Fundraise Narratives",
-        image: "/home/hats/fundraise-narratives.webp",
-        alt: "Fundraise slide charting growth in training and L&D budgets",
-        placed: true,
+        title: "API Workflows for Quick\nCommerce Ecosystem",
+        image: "/home/hats/api-workflows.webp",
+        alt: "Quick-commerce workflow flowchart with a dark store photo and a payouts app screen",
+        box: { left: 526, top: 43, width: 332.5, height: 410.5 },
+        captionX: 685,
       },
     ],
   ] as {
     title: string;
     image: string;
     alt: string;
-    backSheet?: boolean;
-    placed?: boolean;
-    photo?: { src: string; alt: string };
+    box: { left: number; top: number; width: number; height: number };
+    captionX: number;
   }[][],
 };
 

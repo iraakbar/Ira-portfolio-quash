@@ -9,6 +9,8 @@ import { hats } from "@/content/home";
 const BOX_W = 970;
 const BOX_H = 610;
 const RINGS = 8;
+// Bottom of the caption line box (box px).
+const CAPTION_BOTTOM = 531;
 
 function RedWords({ line }: { line: string }) {
   return (
@@ -23,41 +25,6 @@ function RedWords({ line }: { line: string }) {
         ),
       )}
     </>
-  );
-}
-
-// A 307 × 378 sheet. Ira's exported sheets carry their own edge and shadow, so with an image the
-// sheet drops its own fill and shadow and the export is drawn slightly larger to line up.
-function Sheet({
-  image,
-  alt,
-  className,
-  style,
-}: {
-  image: string | null;
-  alt: string;
-  className: string;
-  style?: React.CSSProperties;
-}) {
-  if (image) {
-    return (
-      <div className="absolute h-[378px] w-[307px]" style={style}>
-        <Image
-          src={image}
-          alt={alt}
-          width={470}
-          height={576}
-          sizes="313px"
-          className="absolute left-[-2.7px] top-[-1.3px] h-[383px] w-[313px] max-w-none"
-        />
-      </div>
-    );
-  }
-  return (
-    <div
-      className={`absolute h-[378px] w-[307px] overflow-hidden shadow-[0_2px_3px_rgba(0,0,0,0.16)] ${className}`}
-      style={style}
-    />
   );
 }
 
@@ -170,39 +137,27 @@ export default function Hats() {
             />
           ))}
 
-          {/* Spread content. */}
+          {/* Spread content: one collage per page, captions bottom-aligned at the same line. */}
           <div className={`transition-opacity duration-200 ${turning ? "opacity-0" : "opacity-100"}`}>
-            {left.backSheet && (
-              <Sheet image={null} alt="" className="bg-[#f7f7f7] !shadow-[0_2px_3px_rgba(0,0,0,0.22)]" style={{ left: 114, top: 80.75, transform: "rotate(-2.5deg)" }} />
-            )}
-            {left.placed ? (
-              // Straight exports with their own shadow, 313 × 384.
-              <Image src={left.image} alt={left.alt} width={626} height={768} sizes="313px" className="absolute left-[120.9px] top-[61px] h-[384px] w-[313px] max-w-none" />
-            ) : (
-              <Sheet image={left.image} alt={left.alt} className="bg-paper" style={{ left: 124, top: 65 }} />
-            )}
-            {right.placed ? (
-              // Tilted exports with their own shadow, 331 × 398.5.
-              <Image src={right.image} alt={right.alt} width={662} height={797} sizes="331px" className="absolute left-[527.2px] top-[62.6px] h-[398.5px] w-[331px] max-w-none" />
-            ) : (
-              <Sheet image={right.image} alt={right.alt} className="bg-paper" style={{ left: 534, top: 75, transform: "rotate(1.4deg)" }} />
-            )}
-            {right.photo && (
-              <Image
-                src={right.photo.src}
-                alt={right.photo.alt}
-                width={309}
-                height={309}
-                sizes="198px"
-                className="absolute left-[681.2px] top-[47.3px] h-[198px] w-[198px] max-w-none"
-              />
-            )}
-            <p className="absolute left-[85px] top-[492.5px] w-[350px] text-center text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600">
-              {left.title}
-            </p>
-            <p className="absolute left-[532px] top-[492.5px] w-[300px] text-center text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600">
-              {right.title}
-            </p>
+            {[left, right].map((page) => (
+              <div key={page.title}>
+                <Image
+                  src={page.image}
+                  alt={page.alt}
+                  width={Math.round(page.box.width * 2)}
+                  height={Math.round(page.box.height * 2)}
+                  sizes={`${Math.round(page.box.width)}px`}
+                  className="absolute max-w-none"
+                  style={page.box}
+                />
+                <p
+                  className="absolute flex h-[60px] w-[380px] flex-col justify-end whitespace-pre-line text-center text-[20px] leading-[27px] tracking-[-0.04em] text-zinc-600"
+                  style={{ left: page.captionX - 190, top: CAPTION_BOTTOM - 60 }}
+                >
+                  {page.title}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
