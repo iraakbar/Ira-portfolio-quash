@@ -269,7 +269,7 @@ function CardBody({ project, on }: { project: SelectedProject; on: boolean }) {
         </h3>
         <p className="text-[14px] leading-[19px] tracking-[-0.04em] text-zinc-600">{project.description}</p>
       </div>
-      {/* Screenshots sit 53px lower and 2px further right than in the first mobile frame. */}
+      {/* Screenshots sit where Ira's mobile frame puts them; the taller card shows a bit more. */}
       <Image
         src={project.image}
         alt={project.imageAlt}
@@ -277,7 +277,7 @@ function CardBody({ project, on }: { project: SelectedProject; on: boolean }) {
         height={h}
         sizes="360px"
         className="absolute max-w-none"
-        style={{ left: img.left + 2, top: img.top + 53, width: img.width, height: (img.width * h) / w }}
+        style={{ left: img.left, top: img.top, width: img.width, height: (img.width * h) / w }}
       />
     </div>
   );
